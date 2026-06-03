@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise de Ferramentas IA para Programação 2026</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root {
+    --white: #ffffff;
+    --black: #000000;
+    --red: #dc2626;
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-300: #d1d5db;
+    --gray-400: #9ca3af;
+    --gray-500: #6b7280;
+    --gray-600: #4b5563;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --gray-900: #111827;
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #9ca3af;
+    --border: #e5e7eb;
+    --pro: #16a34a;
+    --con: #dc2626;
+    --warn: #ca8a04;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--gray-50);
+    color: var(--text-primary);
+    line-height: 1.7;
+    font-size: 17px;
+    font-weight: 500;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    background: var(--white);
+    border-bottom: 3px solid var(--black);
+    padding: 48px 0 40px;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--black);
+    text-transform: uppercase;
+  }
+
+  header h1 span { color: var(--red); }
+
+  header .sub {
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  header .date {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-top: 8px;
+    font-weight: 500;
+  }
+
+  header .logos {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  header .logos span {
+    padding: 8px 20px;
+    border-radius: 2px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: 2px solid var(--black);
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* Navigation */
+  nav.toc {
+    background: var(--white);
+    border: 2px solid var(--black);
+    margin: 32px auto;
+    padding: 24px 28px;
+    max-width: 960px;
+  }
+
+  nav.toc h3 { 
+    font-size: 0.75rem; 
+    text-transform: uppercase; 
+    letter-spacing: 0.1em; 
+    color: var(--text-muted); 
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  nav.toc ol { 
+    columns: 2; 
+    column-gap: 32px; 
+    list-style: none; 
+    padding: 0;
+  }
+
+  nav.toc li { margin-bottom: 6px; }
+
+  nav.toc a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 1rem;
+    display: block;
+    padding: 5px 12px;
+    border-radius: 2px;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+    font-weight: 500;
+  }
+
+  nav.toc a:hover { 
+    color: var(--white);
+    background: var(--black);
+  }
+
+  @media (max-width: 600px) { nav.toc ol { columns: 1; } }
+
+  /* Sections */
+  section { margin: 48px 0; }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--black);
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  /* Cards */
+  .card {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--black);
+  }
+
+  .card h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    margin-top: 24px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .card p, .card li { 
+    font-size: 1.0625rem; 
+    color: var(--gray-700);
+    line-height: 1.75;
+    font-weight: 500;
+  }
+
+  .card strong { color: var(--text-primary); font-weight: 700; }
+
+  .card ul, .card ol { padding-left: 24px; }
+
+  .card li { margin-bottom: 6px; }
+
+  /* Plan Cards */
+  .plan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .plan-card {
+    background: var(--white);
+    border: 2px solid var(--gray-300);
+    padding: 20px;
+    transition: all 0.2s;
+  }
+
+  .plan-card:hover { 
+    border-color: var(--black);
+    transform: translateY(-2px);
+    box-shadow: 4px 4px 0 var(--black);
+  }
+
+  .plan-card .price {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 2px;
+    color: var(--black);
+  }
+
+  .plan-card .price-sub {
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .plan-card ul { padding-left: 16px; margin-top: 12px; }
+
+  .plan-card li {
+    font-size: 0.9375rem;
+    color: var(--gray-700);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .plan-card .badge {
+    display: inline-block;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .badge-free { background: var(--gray-600); }
+  .badge-plus { background: var(--black); }
+  .badge-pro { background: var(--red); }
+  .badge-ultra { background: var(--gray-800); }
+  .badge-max { background: var(--red); }
+  .badge-business { background: var(--gray-900); }
+
+  /* Pros/Cons */
+  .pros-cons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  @media (max-width: 600px) { .pros-cons { grid-template-columns: 1fr; } }
+
+  .pros, .cons { padding: 20px 24px; border-radius: 2px; }
+
+  .pros { 
+    background: var(--white); 
+    border-left: 4px solid var(--pro);
+    border: 2px solid var(--pro);
+  }
+
+  .cons { 
+    background: var(--white); 
+    border-left: 4px solid var(--con);
+    border: 2px solid var(--con);
+  }
+
+  .pros h4, .cons h4 { 
+    font-size: 0.75rem; 
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .pros h4 { color: var(--pro); }
+  .cons h4 { color: var(--con); }
+
+  .pros ul, .cons ul { padding-left: 18px; }
+  .pros li, .cons li { font-size: 1rem; margin-bottom: 6px; font-weight: 500; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0;
+    border: 2px solid var(--black);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    background: var(--white);
+  }
+
+  thead th {
+    background: var(--black);
+    color: var(--white);
+    padding: 14px 16px;
+    text-align: left;
+    font-weight: 700;
+    white-space: nowrap;
+    text-transform: uppercase;
+    font-size: 0.8125rem;
+    letter-spacing: 0.05em;
+  }
+
+  thead th:first-child { 
+    border-radius: 0;
+  }
+
+  td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--gray-700);
+    font-weight: 500;
+  }
+
+  tr:nth-child(even) { background: var(--gray-50); }
+  tr:hover td { background: var(--gray-100); }
+
+  .highlight { color: var(--pro); font-weight: 700; }
+  .dim { color: var(--con); }
+
+  /* Tags */
+  .tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .tag-yes { background: var(--pro); color: var(--white); }
+  .tag-no { background: var(--con); color: var(--white); }
+  .tag-warn { background: var(--warn); color: var(--white); }
+
+  /* Comparison Box */
+  .winner-box {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 16px 0;
+  }
+
+  .winner-item {
+    background: var(--white);
+    border: 2px solid var(--black);
+    padding: 16px 18px;
+    text-align: center;
+  }
+
+  .winner-item .cat { 
+    font-size: 0.75rem; 
+    color: var(--text-muted); 
+    text-transform: uppercase; 
+    letter-spacing: 0.08em;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .winner-item .val { 
+    font-size: 1.0625rem; 
+    font-weight: 700; 
+    margin-top: 4px;
+    color: var(--black);
+  }
+
+  /* Community quote */
+  .quote {
+    background: var(--gray-100);
+    border-left: 4px solid var(--red);
+    padding: 14px 20px;
+    margin: 10px 0;
+    font-style: italic;
+    color: var(--gray-700);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--black);
+    color: var(--white);
+    padding: 40px 0;
+    text-align: center;
+  }
+
+  footer p { font-size: 0.875rem; }
+  footer .sub { color: var(--gray-400); margin-top: 4px; font-size: 0.8125rem; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: var(--gray-200); }
+  ::-webkit-scrollbar-thumb { background: var(--gray-400); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--gray-600); }
+
+  /* Description */
+  .desc { color: var(--text-secondary); font-size: 0.9375rem; margin-bottom: 16px; }
+
+  /* Section colored top border */
+  .section-openai { border-top: 4px solid var(--red); }
+  .section-claude { border-top: 4px solid var(--black); }
+  .section-google { border-top: 4px solid var(--gray-600); }
+  .section-opencode { border-top: 4px solid var(--red); }
+
+  .tools-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .tools-list li {
+    background: var(--gray-100);
+    padding: 10px 16px;
+    border-radius: 2px;
+    font-size: 0.9375rem;
+    list-style: none;
+    border: 1px solid var(--gray-200);
+    font-weight: 500;
+    color: var(--gray-700);
+  }
+
+  .tools-list li strong { color: var(--black); font-weight: 700; }
+
+  /* Typography */
+  h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 20px 0 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--black);
+  }
+
+  /* Stats grid */
+  .stats-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    padding: 16px;
+    background: var(--gray-100);
+    border: 1px solid var(--gray-200);
+  }
+
+  .stat-item {
+    min-width: 120px;
+  }
+
+  .stat-item .label {
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .stat-item .value {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  /* Recommendation box */
+  .recommendation {
+    background: var(--white);
+    border: 3px solid var(--black);
+    padding: 24px;
+    margin: 16px 0;
+  }
+
+  .recommendation h3 {
+    font-size: 1.125rem;
+    margin-top: 0;
+    color: var(--red);
+  }
+
+  .recommendation .price {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--black);
+    margin: 8px 0;
+  }
+
+  /* Note box */
+  .note {
+    background: var(--gray-100);
+    border-left: 4px solid var(--warn);
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+  }
+
+  /* Links */
+  a { color: var(--red); text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+
+  /* BRL formatting */
+  .brl { 
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* Step-by-step installation */
+  .step-section { margin: 24px 0; }
+  .step-grid { display: flex; flex-direction: column; gap: 16px; }
+  .step-card {
+    display: flex; align-items: flex-start; gap: 16px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .step-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+  .step-icon {
+    flex-shrink: 0; width: 44px; height: 44px;
+    background: var(--gray-100); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .step-icon.red { background: #fef2f2; color: var(--red); }
+  .step-icon.black { background: #f3f4f6; color: var(--black); }
+  .step-icon.green { background: #f0fdf4; color: var(--pro); }
+  .step-icon.blue { background: #eff6ff; color: #2563eb; }
+  .step-icon.amber { background: #fffbeb; color: var(--warn); }
+  .step-icon.purple { background: #faf5ff; color: #9333ea; }
+  .step-body { flex: 1; min-width: 0; }
+  .step-num {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 2px;
+  }
+  .step-title { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+  .step-desc { font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5; }
+  .step-code {
+    background: var(--gray-900); color: #e5e7eb;
+    padding: 8px 12px; border-radius: 6px; font-family: monospace;
+    font-size: 0.8rem; margin: 8px 0; overflow-x: auto;
+    white-space: pre-wrap; word-break: break-all;
+  }
+  .step-code .cmt { color: #6b7280; }
+  .step-code .kw { color: #93c5fd; }
+  .step-code .str { color: #86efac; }
+  .step-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .step-detail-item { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-secondary); }
+  @media (max-width: 600px) { .step-detail-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>Análise de <span>Ferramentas IA</span> para Programação</h1>
+    <p class="sub">OpenAI Codex · Claude Code (Anthropic) · Google Antigravity · OpenCode</p>
+    <p class="date">Junho 2026 &mdash; Câmbio: <span class="brl">1 USD = R$ 5,02</span></p>
+    <div class="logos">
+      <span>OpenAI Codex</span>
+      <span>Claude Code</span>
+      <span>Antigravity</span>
+      <span>OpenCode</span>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="toc">
+    <h3>Índice</h3>
+    <ol>
+      <li><a href="#opensource">1. O que é Open Source</a></li>
+      <li><a href="#openai">2. OpenAI Codex</a></li>
+      <li><a href="#claude">3. Claude Code (Anthropic)</a></li>
+      <li><a href="#antigravity">4. Google Antigravity</a></li>
+      <li><a href="#opencode">5. OpenCode</a></li>
+      <li><a href="#comparativo">6. Comparativo Completo</a></li>
+      <li><a href="#cenario">7. Cenário 8h/dia — 40h/semana</a></li>
+      <li><a href="#planos-detalhados">8. Planos Detalhados</a></li>
+      <li><a href="#ferramentas">9. Ferramentas por Ecossistema</a></li>
+      <li><a href="#comunidade">10. Voz da Comunidade</a></li>
+      <li><a href="#valor">11. Análise de Valor</a></li>
+      <li><a href="#alternativas">12. Alternativas</a></li>
+      <li><a href="#ollama">13. Ollama & Modelos Locais</a></li>
+      <li><a href="#instalacao">14. Instalação Passo a Passo</a></li>
+      <li><a href="#fontes">15. Fontes</a></li>
+    </ol>
+  </nav>
+
+  <!-- 1. OPEN SOURCE -->
+  <section id="opensource">
+    <h2 class="section-title">1. O que é Open Source</h2>
+    <div class="card">
+      <p><strong>Open Source</strong> é um modelo de desenvolvimento de software onde o código-fonte é disponibilizado publicamente para que qualquer pessoa possa visualizar, modificar e distribuir. Diferente do software proprietário (código fechado), o open source promove colaboração, transparência e desenvolvimento descentralizado.</p>
+
+      <h4>Princípios fundamentais</h4>
+      <ul>
+        <li><strong>Transparência:</strong> qualquer pessoa pode inspecionar o código</li>
+        <li><strong>Colaboração:</strong> comunidade global contribui com melhorias</li>
+        <li><strong>Descentralização:</strong> sem dependência de um único fornecedor</li>
+        <li><strong>Liberdade:</strong> usar, modificar e compartilhar sem restrições</li>
+      </ul>
+
+      <h4>Diferença: Open Source vs Software Livre vs Proprietário</h4>
+      <ul>
+        <li><strong>Open Source:</strong> foco prático em acesso ao código-fonte</li>
+        <li><strong>Software Livre (Free Software):</strong> foco filosófico em liberdade do usuário</li>
+        <li><strong>Software Proprietário:</strong> código fechado, controlado por uma empresa</li>
+      </ul>
+
+      <h4>Exemplos populares</h4>
+      <p>Linux, Android, Mozilla Firefox, Git, Python, VS Code &bull; Licenças comuns: GPL, MIT, Apache 2.0, BSD.</p>
+    </div>
+  </section>
+
+  <!-- 2. OPENAI CODEX -->
+  <section id="openai" class="section-openai">
+    <h2 class="section-title">2. OpenAI Codex</h2>
+
+    <div class="card">
+      <p>OpenAI Codex é um agente de codificação baseado em nuvem da OpenAI, integrado aos planos do ChatGPT. Funciona via CLI (terminal), extensões IDE, aplicativo desktop, web e Chrome. O CLI é open-source (Apache 2.0, ~82K estrelas GitHub, escrito em Rust).</p>
+
+      <div class="stats-grid">
+        <div class="stat-item"><span class="label">Modelos</span><span class="value">GPT-5.5 · GPT-5.4 · GPT-5.3-Codex</span></div>
+        <div class="stat-item"><span class="label">Contexto</span><span class="value">200K tokens</span></div>
+        <div class="stat-item"><span class="label">SWE-bench</span><span class="value" style="color: var(--pro);">88.7%</span></div>
+        <div class="stat-item"><span class="label">Terminal-Bench</span><span class="value" style="color: var(--pro);">82.7%</span></div>
+      </div>
+    </div>
+
+    <h3>Planos Individuais</h3>
+    <div class="plan-grid">
+      <div class="plan-card"><span class="badge badge-free">Free</span><div class="price">R$ 0</div><div class="price-sub">/mês</div><ul><li>GPT-5.5 Instant (limitado)</li><li>Codex limitado</li><li>500 MB storage</li><li>Anúncios nos EUA</li></ul></div>
+      <div class="plan-card"><span class="badge badge-plus">Go</span><div class="price">R$ 40</div><div class="price-sub">/mês <span class="brl">($8)</span></div><ul><li>GPT-5.5 Instant (mais acesso)</li><li>Voz com vídeo</li><li>4 GB storage</li><li>Sem Deep Research / Sora</li></ul></div>
+      <div class="plan-card" style="border-color: var(--black);"><span class="badge badge-plus">Plus</span><div class="price">R$ 100</div><div class="price-sub">/mês <span class="brl">($20)</span> &mdash; Melhor custo-benefício</div><ul><li>GPT-5.5 Thinking</li><li><strong>Codex incluso</strong> (20-100 msgs/5h)</li><li>DALL-E · Sora (limitado)</li><li>Canvas · GPTs · Tasks</li><li>60+ conectores</li></ul></div>
+      <div class="plan-card"><span class="badge badge-pro">Pro</span><div class="price">R$ 502</div><div class="price-sub">/mês <span class="brl">($100)</span> &mdash; NOVO!</div><ul><li>5x mais uso que Plus</li><li>GPT-5.5 Pro incluso</li><li>Deep research expandido</li><li>Codex expandido</li></ul></div>
+      <div class="plan-card"><span class="badge badge-ultra">Pro Max</span><div class="price">R$ 1.004</div><div class="price-sub">/mês <span class="brl">($200)</span></div><ul><li>20x mais uso que Plus</li><li>Deep research ilimitado</li><li>Sora ilimitado</li><li>Codex tasks máximo</li><li>ChatGPT Pulse</li></ul></div>
+    </div>
+
+    <h3>Planos para Equipes</h3>
+    <div class="plan-grid">
+      <div class="plan-card"><span class="badge badge-business">Business Codex</span><div class="price">Pay-as-you-go</div><div class="price-sub">Sem taxa fixa por assento</div><ul><li>Codex para engenharia</li><li>Code review automático</li><li>Computer Use</li><li>SAML SSO · MFA</li></ul></div>
+      <div class="plan-card"><span class="badge badge-business">Business ChatGPT</span><div class="price">R$ 126</div><div class="price-sub">/usuário/mês <span class="brl">($25)</span> (anual)</div><ul><li>Tudo do Plus + Codex</li><li>Chat ilimitado</li><li>60+ apps</li><li>Workspace dedicado</li><li>Compliance (SOC 2, ISO)</li></ul></div>
+    </div>
+
+    <h3>API Pricing</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modelo</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Contexto</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-5.5</td><td><span class="brl">R$ 25,10</span> ($5.00)</td><td><span class="brl">R$ 150,60</span> ($30.00)</td><td>128K</td></tr>
+          <tr><td>GPT-5.4</td><td><span class="brl">R$ 12,55</span> ($2.50)</td><td><span class="brl">R$ 75,30</span> ($15.00)</td><td>128K (1M disp.)</td></tr>
+          <tr><td>GPT-5.4 mini</td><td><span class="brl">R$ 3,77</span> ($0.75)</td><td><span class="brl">R$ 22,59</span> ($4.50)</td><td>128K</td></tr>
+          <tr><td>GPT-Realtime-2</td><td><span class="brl">R$ 160,64</span> ($32.00 audio)</td><td><span class="brl">R$ 321,28</span> ($64.00 audio)</td><td>—</td></tr>
+          <tr><td>GPT-Image-2</td><td><span class="brl">R$ 40,16</span> ($8.00 image)</td><td><span class="brl">R$ 150,60</span> ($30.00 image)</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ferramentas do Ecossistema OpenAI</h3>
+    <div class="card">
+      <ul class="tools-list">
+        <li><strong>ChatGPT</strong> — Chat multimodal com busca web</li>
+        <li><strong>Codex CLI</strong> — Open-source (Apache 2.0, Rust)</li>
+        <li><strong>Codex Desktop</strong> — macOS e Windows</li>
+        <li><strong>Codex IDE Extension</strong> — VS Code</li>
+        <li><strong>Codex Cloud</strong> — Tarefas assíncronas</li>
+        <li><strong>Codex Mobile</strong> — iOS e Android</li>
+        <li><strong>Computer Use</strong> — Windows e macOS</li>
+        <li><strong>Goal Mode</strong> — Modo objetivo</li>
+        <li><strong>Appshots</strong> — Contexto visual</li>
+        <li><strong>Sub-agents</strong> — 8 paralelos</li>
+        <li><strong>Code Reviews</strong> — Automáticos</li>
+        <li><strong>GitHub PR + Slack</strong> — Integração</li>
+        <li><strong>DALL-E</strong> — Geração de imagens</li>
+        <li><strong>Sora</strong> — Geração de vídeo</li>
+        <li><strong>Whisper</strong> — Speech-to-text</li>
+        <li><strong>API Platform</strong> — Batch API (-50%)</li>
+      </ul>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✓ Prós</h4>
+        <ul>
+          <li>Assíncrono: dispara tarefas e retorna como PR</li>
+          <li>Líder em Terminal-Bench 2.0 (82.7%)</li>
+          <li>CLI open-source (Apache 2.0)</li>
+          <li>Sandbox seguro (Docker/Cloudflare)</li>
+          <li>Mais barato por tarefa em tokens</li>
+          <li>Sub-agents (8 paralelos) para PRs em lote</li>
+          <li>Ecossistema mais maduro e estável</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>✗ Contras</h4>
+        <ul>
+          <li>Sem mid-task steering</li>
+          <li>Refatorações complexas podem falhar</li>
+          <li>Janela de 5h restritiva</li>
+          <li>Sem desktop Linux GUI</li>
+          <li>Contexto 200K menor que concorrentes</li>
+          <li>Planos confusos (muitos limites)</li>
+          <li>Plus tem Codex limitado</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CLAUDE CODE -->
+  <section id="claude" class="section-claude">
+    <h2 class="section-title">3. Claude Code (Anthropic)</h2>
+
+    <div class="card">
+      <p>Claude Code é o agente de codificação via terminal da Anthropic. Opera como um agente autônomo que lê sua base de código, edita arquivos, executa comandos e gerencia git. Funciona no terminal, VS Code, JetBrains, desktop app (macOS/Windows), web (claude.ai/code), iOS e Slack.</p>
+
+      <div class="stats-grid">
+        <div class="stat-item"><span class="label">Modelos</span><span class="value">Opus 4.7 · Sonnet 4.6 · Haiku 4.5</span></div>
+        <div class="stat-item"><span class="label">Contexto</span><span class="value">200K (1M via API)</span></div>
+        <div class="stat-item"><span class="label">SWE-bench Verified</span><span class="value" style="color: var(--pro);">87.6%</span></div>
+        <div class="stat-item"><span class="label">SWE-bench Pro</span><span class="value" style="color: var(--pro);">64.3%</span></div>
+      </div>
+    </div>
+
+    <h3>Planos Individuais</h3>
+    <div class="plan-grid">
+      <div class="plan-card"><span class="badge badge-free">Free</span><div class="price">R$ 0</div><div class="price-sub">/mês</div><ul><li>Sonnet 4.6 (default)</li><li>Artefatos · Projetos</li><li>Extended thinking</li><li><span class="tag tag-no">Sem Claude Code</span></li><li><span class="tag tag-no">Sem Cowork</span></li></ul></div>
+      <div class="plan-card" style="border-color: var(--black);"><span class="badge badge-plus">Pro</span><div class="price">R$ 100</div><div class="price-sub">/mês <span class="brl">($20)</span> (&darr; R$ 85 anual)</div><ul><li><strong>Claude Code incluso</strong></li><li><strong>Claude Cowork incluso</strong></li><li>Research mode</li><li>Projetos ilimitados</li><li>Claude for Excel/PPT/365/Outlook</li><li>HIPAA-ready disponível</li></ul></div>
+      <div class="plan-card"><span class="badge badge-max">Max 5x</span><div class="price">R$ 502</div><div class="price-sub">/mês <span class="brl">($100)</span></div><ul><li>5x mais uso que Pro</li><li>Limites de output maiores</li><li>Acesso antecipado a features</li><li>Acesso prioritário</li></ul></div>
+      <div class="plan-card"><span class="badge badge-ultra">Max 20x</span><div class="price">R$ 1.004</div><div class="price-sub">/mês <span class="brl">($200)</span></div><ul><li>20x mais uso que Pro</li><li>Claude Opus 4.7 incluso</li><li>Prioridade máxima</li><li>Sessões estendidas</li></ul></div>
+    </div>
+
+    <h3>Planos para Equipes</h3>
+    <div class="plan-grid">
+      <div class="plan-card"><span class="badge badge-plus">Team Standard</span><div class="price">R$ 100-126</div><div class="price-sub">/assento/mês <span class="brl">($20-25)</span> (mín. 5)</div><ul><li>Recursos do Pro</li><li>SSO · Central billing</li><li><span class="tag tag-no">Sem Claude Code</span></li></ul></div>
+      <div class="plan-card"><span class="badge badge-max">Team Premium</span><div class="price">R$ 502-628</div><div class="price-sub">/assento/mês <span class="brl">($100-125)</span> (mín. 5)</div><ul><li><strong>Claude Code incluso</strong></li><li><strong>Claude Cowork incluso</strong></li><li>5x mais uso que Standard</li><li>Enterprise deployment</li></ul></div>
+    </div>
+
+    <h3>API Pricing (Anthropic)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modelo</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Contexto</th></tr></thead>
+        <tbody>
+          <tr><td>Opus 4.8</td><td><span class="brl">R$ 25,10</span> ($5.00)</td><td><span class="brl">R$ 125,50</span> ($25.00)</td><td>1M tokens</td></tr>
+          <tr><td>Opus 4.7</td><td><span class="brl">R$ 25,10</span> ($5.00)</td><td><span class="brl">R$ 125,50</span> ($25.00)</td><td>1M tokens</td></tr>
+          <tr><td>Sonnet 4.6</td><td><span class="brl">R$ 15,06</span> ($3.00)</td><td><span class="brl">R$ 75,30</span> ($15.00)</td><td>1M tokens</td></tr>
+          <tr><td>Haiku 4.5</td><td><span class="brl">R$ 5,02</span> ($1.00)</td><td><span class="brl">R$ 25,10</span> ($5.00)</td><td>200K tokens</td></tr>
+          <tr><td>Opus 4.8 Fast Mode</td><td><span class="brl">R$ 50,20</span> ($10.00)</td><td><span class="brl">R$ 251,00</span> ($50.00)</td><td>1M (2.5x speed)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="margin-top: 8px;">
+      <h4>Feature Add-ons</h4>
+      <ul>
+        <li><strong>Managed Agents:</strong> <span class="brl">R$ 0,40</span> ($0.08)/sessão-hora</li>
+        <li><strong>Web Search:</strong> <span class="brl">R$ 50,20</span> ($10)/1K buscas</li>
+        <li><strong>Code Execution:</strong> <span class="brl">R$ 0,25</span> ($0.05)/hora/container (50h grátis/dia)</li>
+        <li><strong>Prompt Caching:</strong> 90% de desconto (cache read: Opus <span class="brl">R$ 2,51</span>, Sonnet <span class="brl">R$ 1,51</span>, Haiku <span class="brl">R$ 0,50</span>/1M)</li>
+        <li><strong>Batch API:</strong> 50% de desconto em todos os modelos</li>
+      </ul>
+    </div>
+
+    <h3>Ferramentas do Ecossistema Anthropic</h3>
+    <div class="card">
+      <ul class="tools-list">
+        <li><strong>Claude Chat</strong> — Web, iOS, Android, Desktop</li>
+        <li><strong>Claude Code CLI</strong> — Terminal coding agent</li>
+        <li><strong>Claude Code VS Code</strong> — Extensão</li>
+        <li><strong>Claude Code JetBrains</strong> — Extensão</li>
+        <li><strong>Claude Code web</strong> — claude.ai/code</li>
+        <li><strong>Claude Code iOS</strong> — Mobile coding</li>
+        <li><strong>Claude Code Slack</strong> — No Slack</li>
+        <li><strong>Claude Cowork</strong> — Agente desktop</li>
+        <li><strong>Agent Teams</strong> — Sub-agentes</li>
+        <li><strong>CLAUDE.md</strong> — Memória de projeto</li>
+        <li><strong>Routines</strong> — Sessões cloud</li>
+        <li><strong>Remote Control</strong> — Pelo celular</li>
+        <li><strong>Managed Agents API</strong> — Agentes gerenciados</li>
+        <li><strong>MCP</strong> — Model Context Protocol</li>
+        <li><strong>Agent SDK</strong> — Desenvolvimento</li>
+        <li><strong>Claude for Chrome</strong> — Extensão</li>
+        <li><strong>Claude for MS 365</strong> — Excel, PPT, Outlook</li>
+        <li><strong>Claude for Slack</strong> — Integração</li>
+      </ul>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✓ Prós</h4>
+        <ul>
+          <li>Melhor qualidade de código em refatorações complexas</li>
+          <li>Agente autônomo: planejar → executar → observar → ajustar</li>
+          <li>Sub-agentes (Agent Teams) para tarefas paralelas</li>
+          <li>CLAUDE.md para memória persistente entre sessões</li>
+          <li>Extended thinking para problemas complexos</li>
+          <li>Múltiplas superfícies (terminal, IDE, web, mobile)</li>
+          <li>Alta precisão em tarefas multi-arquivo</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>✗ Contras</h4>
+        <ul>
+          <li>Sem free tier para Claude Code (requer <span class="brl">R$ 100</span>/mês)</li>
+          <li>Custo API (<span class="brl">R$ 75,30-125,50</span>/1M output) é caro</li>
+          <li>Max 5x/20x necessário para uso profissional</li>
+          <li>Sem sandbox nativo (roda localmente)</li>
+          <li>Terminal-only (sem GUI) — intimida iniciantes</li>
+          <li>Pro (<span class="brl">R$ 100</span>/mês) tem limites baixos para uso intenso</li>
+          <li>Team Standard NÃO inclui Claude Code</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GOOGLE ANTIGRAVITY -->
+  <section id="antigravity" class="section-google">
+    <h2 class="section-title">4. Google Antigravity</h2>
+
+    <div class="card">
+      <p>Google Antigravity é a plataforma de desenvolvimento agentic do Google. Baseado no ecossistema Gemini, é um fork do VS Code com abordagem "agent-first". Oferece desktop app, CLI, SDK e Managed Agents. Suporta múltiplos modelos (Gemini, Claude, GPT-OSS). Lançou versão 2.0 no Google I/O 2026.</p>
+
+      <div class="stats-grid">
+        <div class="stat-item"><span class="label">Modelos</span><span class="value">Gemini 3.5 Flash · 3.1 Pro · Claude · GPT-OSS</span></div>
+        <div class="stat-item"><span class="label">Contexto</span><span class="value" style="color: var(--pro);">1M tokens</span></div>
+        <div class="stat-item"><span class="label">Velocidade</span><span class="value" style="color: var(--pro);">289 tok/s</span></div>
+        <div class="stat-item"><span class="label">SWE-bench</span><span class="value">80.6%</span></div>
+      </div>
+    </div>
+
+    <h3>Planos</h3>
+    <div class="plan-grid">
+      <div class="plan-card" style="border-color: var(--black);"><span class="badge badge-free">Free Preview</span><div class="price">R$ 0</div><div class="price-sub">/mês</div><ul><li>Todos os modelos (com limites)</li><li>~20 req/dia (era 250 — -92%!)</li><li>5 agentes paralelos</li><li>Tab completions ilimitado</li><li>Chrome integrado · MCP</li></ul></div>
+      <div class="plan-card"><span class="badge badge-plus">AI Pro</span><div class="price">R$ 100</div><div class="price-sub">/mês <span class="brl">($20)</span></div><ul><li>~100 req agente/dia</li><li>Todos os modelos</li><li>Processamento prioritário</li><li>~1.000 créditos AI/mês</li></ul></div>
+      <div class="plan-card"><span class="badge badge-pro">Ultra</span><div class="price">R$ 502</div><div class="price-sub">/mês <span class="brl">($100)</span> &mdash; NOVO (I/O 2026)</div><ul><li>5x mais que Pro</li><li>Acesso Gemini experimental</li><li>Para uso regular moderado</li></ul></div>
+      <div class="plan-card"><span class="badge badge-ultra">Ultra Max</span><div class="price">R$ 1.004</div><div class="price-sub">/mês <span class="brl">($200)</span> (era $249.99)</div><ul><li><strong>Sem limite semanal</strong></li><li>Gemini Ultra + experimentais</li><li>Google One AI Premium</li><li>Nano Banana Pro (imagem)</li></ul></div>
+    </div>
+
+    <div class="card">
+      <h4>Créditos Avulso (Pay-as-you-go)</h4>
+      <p><span class="brl">R$ 126</span> ($25) por 2.500 créditos (<span class="brl">R$ 0,05</span>/$0.01/crédito) · <span class="brl">R$ 999</span> ($199) por 20.000 créditos (preço bulk)</p>
+      <div class="note">⚠ Google não divulga quantos tokens = 1 crédito</div>
+    </div>
+
+    <h3>API Pricing (Gemini)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modelo</th><th>Input / 1M tokens</th><th>Output / 1M tokens</th><th>Contexto</th></tr></thead>
+        <tbody>
+          <tr><td>Gemini 3.5 Flash</td><td><span class="brl">~R$ 2,51</span> (~$0.50)</td><td><span class="brl">~R$ 10,04</span> (~$2.00)</td><td>1M tokens</td></tr>
+          <tr><td>Gemini 3.1 Pro</td><td><span class="brl">~R$ 10,04</span> (~$2.00)</td><td><span class="brl">~R$ 40,16</span> (~$8.00)</td><td>1M tokens</td></tr>
+          <tr><td>Gemini 3 Flash</td><td><span class="brl">~R$ 0,75</span> (~$0.15)</td><td><span class="brl">~R$ 3,01</span> (~$0.60)</td><td>1M tokens</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ferramentas do Ecossistema Google</h3>
+    <div class="card">
+      <ul class="tools-list">
+        <li><strong>Antigravity 2.0 Desktop</strong> — IDE completa</li>
+        <li><strong>Manager View</strong> — Orquestração multi-agente</li>
+        <li><strong>Editor View</strong> — IDE com sidebar IA</li>
+        <li><strong>5+ agentes paralelos</strong> — Nativos</li>
+        <li><strong>Chrome integrado</strong> — Navegador CDP</li>
+        <li><strong>Agendamento tarefas</strong> — Background</li>
+        <li><strong>Voz nativa</strong> — Comandos de voz</li>
+        <li><strong>Artefatos verificáveis</strong> — Planos, screenshots</li>
+        <li><strong>MCP</strong> — Model Context Protocol</li>
+        <li><strong>Skills &amp; Workflows</strong> — Customizáveis</li>
+        <li><strong>AGENTS.md / GEMINI.md</strong> — Memória</li>
+        <li><strong>Extensões VS Code</strong> — Open VSX</li>
+        <li><strong>Antigravity CLI (agy)</strong> — Open-source</li>
+        <li><strong>Antigravity SDK</strong> — Custom agents</li>
+        <li><strong>Managed Agents API</strong> — Sandbox Linux</li>
+        <li><strong>Google AI Studio</strong> — Desenvolvimento</li>
+        <li><strong>Gemini Chat</strong> — Web e mobile</li>
+        <li><strong>Gemini no Workspace</strong> — Docs, Gmail, Sheets</li>
+      </ul>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✓ Prós</h4>
+        <ul>
+          <li>1 milhão de tokens de contexto (maior do mercado)</li>
+          <li>4x mais rápido que concorrentes (289 tok/s)</li>
+          <li>Multi-modelo nativo (Gemini, Claude, GPT na mesma IDE)</li>
+          <li>5 agentes paralelos sem configuração</li>
+          <li>Sandbox Linux embutido (sem configurar Docker)</li>
+          <li>CLI e SDK open-source</li>
+          <li>Integração nativa Google Cloud</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>✗ Contras</h4>
+        <ul>
+          <li>Free tier colapsou 92% (250 → 20 req/dia)</li>
+          <li>Sistema de créditos opaco</li>
+          <li>Lockout de 7 dias no Pro é inaceitável</li>
+          <li>Mudanças agressivas de preço queimaram confiança</li>
+          <li>Preview ainda instável</li>
+          <li>Cobertura TypeScript fraca</li>
+          <li>Extensões VS Code limitadas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. OPENCODE -->
+  <section id="opencode" class="section-opencode">
+    <h2 class="section-title" style="color: var(--red);">5. OpenCode</h2>
+
+    <div class="card">
+      <p><strong>OpenCode</strong> é um agente de codificação IA open-source (MIT) construído para o terminal. Mantido pela Anomaly (time do SST - Serverless Stack). Diferente das outras ferramentas, OpenCode é <strong>provider-agnóstico</strong>: suporta 75+ provedores de LLM e permite usar qualquer modelo (Claude, GPT, Gemini, locais) com um único comando. Não requer assinatura própria — funciona com suas chaves de API existentes ou integrações com <strong>GitHub Copilot</strong> e <strong>ChatGPT Plus/Pro</strong>.</p>
+
+      <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px;">
+        <div><span style="color: var(--text-muted); font-size: 0.8125rem;">GitHub Stars</span><br><strong style="color: var(--red);">~168K</strong></div>
+        <div><span style="color: var(--text-muted); font-size: 0.8125rem;">Contribuidores</span><br><strong>900+</strong></div>
+        <div><span style="color: var(--text-muted); font-size: 0.8125rem;">Devs/mês</span><br><strong>7.5M</strong></div>
+        <div><span style="color: var(--text-muted); font-size: 0.8125rem;">Licença</span><br><strong>MIT</strong></div>
+        <div><span style="color: var(--text-muted); font-size: 0.8125rem;">Linguagem</span><br><strong>TypeScript / Go</strong></div>
+        <div><span style="color: var(--text-muted); font-size: 0.8125rem;">Versão</span><br><strong>v1.15.13</strong></div>
+      </div>
+    </div>
+
+    <h3>Planos e Preços</h3>
+    <div class="plan-grid">
+      <div class="plan-card" style="border-color: var(--red);">
+        <h4 style="color: var(--red);">Free (BYOK)</h4>
+        <div class="price">R$ 0</div>
+        <div class="price-sub">Use suas chaves de API</div>
+        <ul>
+          <li>75+ provedores LLM</li>
+          <li>Multi-sessão paralela</li>
+          <li>Plan + Build mode</li>
+          <li>LSP integrado</li>
+          <li>Links compartilháveis</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <h4 style="color: var(--red);">Go (Beta)</h4>
+        <div class="price"><span class="brl">R$ 50</span></div>
+        <div class="price-sub">/mês ($10)</div>
+        <ul>
+          <li>GLM-5, Kimi K2.5, MiniMax M2.5</li>
+          <li>Cota 5h: ~$12 equivalentes</li>
+          <li>Big Pickle grátis (200 req/5h)</li>
+          <li>Sem gerenciar API keys</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <h4 style="color: var(--red);">Zen (PAYG)</h4>
+        <div class="price"><span class="brl">R$ 100</span></div>
+        <div class="price-sub">saldo pré-pago ($20)</div>
+        <ul>
+          <li>Modelos curados benchmarkados</li>
+          <li>Zero markup</li>
+          <li>Auto top-up</li>
+          <li>Zero retenção de dados</li>
+        </ul>
+      </div>
+      <div class="plan-card">
+        <h4 style="color: var(--red);">Copilot / ChatGPT</h4>
+        <div class="price">R$ 0</div>
+        <div class="price-sub">adicional (use assinatura existente)</div>
+        <ul>
+          <li>Conecte GitHub Copilot</li>
+          <li>Conecte ChatGPT Plus/Pro</li>
+          <li>Sem taxa extra</li>
+          <li>Acesso imediato</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Recursos Principais</h3>
+    <div class="card">
+      <ul class="tools-list">
+        <li><strong>Provider-agnóstico</strong> — 75+ LLMs</li>
+        <li><strong>TUI nativa</strong> — Terminal UI com 60+ atalhos</li>
+        <li><strong>Multi-sessão</strong> — Agentes paralelos no mesmo projeto</li>
+        <li><strong>Plan / Build mode</strong> — Leitura vs. Ação</li>
+        <li><strong>LSP integrado</strong> — Diagnósticos automáticos</li>
+        <li><strong>AGENTS.md</strong> — Memória de projeto</li>
+        <li><strong>MCP</strong> — Model Context Protocol</li>
+        <li><strong>Oh-My-OpenAgent</strong> — 10 agentes orquestrados</li>
+        <li><strong>Desktop app (beta)</strong> — Win, Mac, Linux</li>
+        <li><strong>GitHub Copilot auth</strong> — Device-code flow</li>
+        <li><strong>ChatGPT Plus/Pro</strong> — OAuth integrado</li>
+        <li><strong>CLI headless</strong> — <code>opencode run</code></li>
+        <li><strong>Servidor HTTP</strong> — <code>opencode serve</code></li>
+        <li><strong>SDK oficial</strong> — @opencode-ai/sdk</li>
+        <li><strong>Zero retenção</strong> — Privacidade primeiro</li>
+        <li><strong>Modelos locais</strong> — Ollama, vLLM, LM Studio</li>
+      </ul>
+    </div>
+
+    <div class="pros-cons">
+      <div class="pros">
+        <h4>✓ Prós</h4>
+        <ul>
+          <li>Completamente gratuito (BYOK) — sem assinatura</li>
+          <li>75+ provedores — zero vendor lock-in</li>
+          <li>Código aberto (MIT) — auditável e extensível</li>
+          <li>Comunidade massiva (~168K stars, 7.5M devs)</li>
+          <li>Integração nativa Copilot e ChatGPT Plus</li>
+          <li>Privacidade — não armazena código nem contexto</li>
+          <li>LSP integrado automaticamente</li>
+          <li>Multi-sessão paralela nativa</li>
+          <li>Custo muito menor que concorrentes</li>
+        </ul>
+      </div>
+      <div class="cons">
+        <h4>✗ Contras</h4>
+        <ul>
+          <li>Terminal-first — curva de aprendizado</li>
+          <li>Desktop app ainda em beta (instável)</li>
+          <li>Sem modelo incluso no Free BYOK</li>
+          <li>Precisa gerenciar API keys</li>
+          <li>Sem sandbox nativo (roda localmente)</li>
+          <li>Git awareness básico</li>
+          <li>Ecossistema de extensões ainda crescendo</li>
+          <li>Documentação pode ficar desatualizada</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. COMPARATIVO -->
+  <section id="comparativo">
+    <h2 class="section-title">6. Comparativo Completo</h2>
+
+    <h3>Tabela Comparativa</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Característica</th><th style="color: var(--red);">OpenAI Codex</th><th style="color: var(--black);">Claude Code</th><th style="color: var(--gray-600);">Antigravity</th><th style="color: var(--red);">OpenCode</th></tr></thead>
+        <tbody>
+          <tr><td>Preço inicial (pago)</td><td><span class="brl">R$ 100</span>/mês ($20)</td><td><span class="brl">R$ 100</span>/mês ($20)</td><td><span class="brl">R$ 100</span>/mês ($20)</td><td><span class="brl">R$ 0</span> (BYOK) / <span class="brl">R$ 50</span> (Go)</td></tr>
+          <tr><td>Free tier real</td><td><span class="tag tag-yes">Sim</span> (limitado)</td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-yes">Sim</span> (20/dia)</td><td class="highlight">Sim (BYOK)</td></tr>
+          <tr><td>Modelo principal</td><td>GPT-5.5</td><td>Claude Opus 4.7</td><td>Gemini 3.5 Flash</td><td>Qualquer (75+ providers)</td></tr>
+          <tr><td>Contexto</td><td>200K tokens</td><td>200K tokens</td><td class="highlight">1M tokens</td><td>Depende do provider</td></tr>
+          <tr><td>SWE-bench Verified</td><td class="highlight">88.7%</td><td>87.6%</td><td>80.6%</td><td>80.2% (via Go)</td></tr>
+          <tr><td>Terminal-Bench</td><td class="highlight">82.7%</td><td>69.4%</td><td>76.2%</td><td>—</td></tr>
+          <tr><td>Licença</td><td>Proprietária</td><td>Proprietária</td><td>Proprietária</td><td class="highlight">MIT (código total)</td></tr>
+          <tr><td>Open-source</td><td><span class="tag tag-yes">CLI (Apache 2)</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-yes">CLI</span></td><td class="highlight">Total (MIT)</td></tr>
+          <tr><td>Multi-provedor</td><td><span class="tag tag-no">Só GPT</span></td><td><span class="tag tag-no">Só Claude</span></td><td><span class="tag tag-yes">3-5 modelos</span></td><td class="highlight">75+ providers</td></tr>
+          <tr><td>LSP nativo</td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Não</span></td><td class="highlight">Sim</td></tr>
+          <tr><td>Modelos locais</td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Não</span></td><td class="highlight">Sim (Ollama, etc)</td></tr>
+          <tr><td>GitHub Stars</td><td>~82K</td><td>~40K</td><td>—</td><td class="highlight">~168K</td></tr>
+          <tr><td>Desktop app</td><td>macOS (beta), Win</td><td>macOS, Windows</td><td>Win, Mac, Linux</td><td>Win, Mac, Linux (beta)</td></tr>
+          <tr><td>MCP</td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td></tr>
+          <tr><td>Sandbox</td><td>Docker/Cloudflare</td><td><span class="tag tag-no">Local</span></td><td><span class="tag tag-yes">Linux nativo</span></td><td><span class="tag tag-no">Local</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Quem Ganha em Cada Categoria</h3>
+    <div class="winner-box">
+      <div class="winner-item"><div class="cat">Qualidade de Código</div><div class="val" style="color: var(--black);">Claude Code</div></div>
+      <div class="winner-item"><div class="cat">Tarefas Paralelas</div><div class="val" style="color: var(--red);">OpenAI Codex</div></div>
+      <div class="winner-item"><div class="cat">Mais Rápido</div><div class="val" style="color: var(--gray-600);">Antigravity</div></div>
+      <div class="winner-item"><div class="cat">Mais Barato</div><div class="val" style="color: var(--red);">OpenCode (R$ 0)</div></div>
+      <div class="winner-item"><div class="cat">Maior Contexto</div><div class="val" style="color: var(--gray-600);">Antigravity</div></div>
+      <div class="winner-item"><div class="cat">Iniciantes</div><div class="val" style="color: var(--gray-600);">Antigravity (GUI)</div></div>
+      <div class="winner-item"><div class="cat">Devs Avançados</div><div class="val" style="color: var(--black);">Claude Code</div></div>
+      <div class="winner-item"><div class="cat">Flexibilidade</div><div class="val" style="color: var(--red);">OpenCode (75+ LLMs)</div></div>
+      <div class="winner-item"><div class="cat">Código Aberto</div><div class="val" style="color: var(--red);">OpenCode (MIT total)</div></div>
+      <div class="winner-item"><div class="cat">Ecossistema</div><div class="val" style="color: var(--red);">ChatGPT integrado</div></div>
+      <div class="winner-item"><div class="cat">Google Cloud</div><div class="val" style="color: var(--gray-600);">Antigravity</div></div>
+      <div class="winner-item"><div class="cat">Custo-Benefício</div><div class="val" style="color: var(--red);">OpenCode BYOK (R$ 0)</div></div>
+    </div>
+
+    <h3>Ferramentas de Codificação</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ferramenta</th><th style="color: var(--red);">OpenAI Codex</th><th style="color: var(--black);">Claude Code</th><th style="color: var(--gray-600);">Antigravity</th></tr></thead>
+        <tbody>
+          <tr><td>CLI (terminal)</td><td><span class="tag tag-yes">Open-source</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Open-source</span></td></tr>
+          <tr><td>Desktop App</td><td>macOS, Windows</td><td>macOS, Windows</td><td>Win, Mac, Linux</td></tr>
+          <tr><td>IDE Extension</td><td>VS Code</td><td>VS Code, JetBrains</td><td>IDE nativa</td></tr>
+          <tr><td>Web Interface</td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">claude.ai</span></td><td><span class="tag tag-yes">Sim</span></td></tr>
+          <tr><td>Mobile</td><td><span class="tag tag-yes">iOS/Android</span></td><td><span class="tag tag-yes">iOS</span></td><td><span class="tag tag-warn">Breve</span></td></tr>
+          <tr><td>Cloud/Sandbox</td><td>Docker/Cloudflare</td><td>Routines</td><td>Linux nativo</td></tr>
+          <tr><td>Computer Use</td><td><span class="tag tag-yes">Win, Mac</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-yes">Chrome</span></td></tr>
+          <tr><td>Sub-agents</td><td><span class="highlight">8</span></td><td>Agent Teams</td><td><span class="highlight">5+</span></td></tr>
+          <tr><td>Code Review</td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td></tr>
+          <tr><td>GitHub PR</td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td></tr>
+          <tr><td>Slack</td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-no">Não</span></td></tr>
+          <tr><td>MCP</td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td><td><span class="tag tag-yes">Sim</span></td></tr>
+          <tr><td>Multi-modelo</td><td><span class="tag tag-no">Só GPT</span></td><td><span class="tag tag-no">Só Claude</span></td><td><span class="tag tag-yes">Gemini, Cl, GPT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7. CENÁRIO 8H/DIA -->
+  <section id="cenario">
+    <h2 class="section-title">7. Cenário: 8 Horas/Dia - 40 Horas/Semana</h2>
+
+    <div class="recommendation">
+      <h3>Recomendação Principal</h3>
+      <div class="price">Claude Code Max 5x (<span class="brl">R$ 502</span>/mês)</div>
+      <p>Motivo: Qualidade de código superior, agente autônomo confiável para jornada completa, sub-agentes para paralelismo. Custo mensal estimado: <span class="brl">R$ 502-1.004</span>/mês ($100-200).</p>
+    </div>
+
+    <h3>Análise Detalhada</h3>
+    <div class="plan-grid">
+      <div class="plan-card">
+        <h4 style="color: var(--red);">A) OpenAI Codex</h4>
+        <p style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 8px;">Plano: Pro <span class="brl">R$ 1.004</span>/mês ($200)</p>
+        <ul>
+          <li>Janela de 5h pode ser problemática para 8h</li>
+          <li>2.000 mensagens/5h no Pro é suficiente</li>
+          <li>Bom para disparar tarefas e revisar depois</li>
+          <li>Risco: estourar limite no meio do dia</li>
+        </ul>
+        <p style="margin-top: 10px; font-size: 0.9375rem;"><strong>Custo:</strong> <span class="brl">R$ 1.004</span>/mês ($200)</p>
+      </div>
+      <div class="plan-card" style="border-color: var(--black);">
+        <h4 style="color: var(--black);">B) Claude Code</h4>
+        <p style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 8px;">Plano: Max 5x (<span class="brl">R$ 502</span>) ou Max 20x (<span class="brl">R$ 1.004</span>)</p>
+        <ul>
+          <li>Melhor para uso contínuo de 8h</li>
+          <li>Modo autônomo mantém produtividade</li>
+          <li>Sub-agentes para tarefas paralelas</li>
+          <li>Custo real API: ~<span class="brl">R$ 30,12-65,26</span>/dia extra ($6-13)</li>
+        </ul>
+        <p style="margin-top: 10px; font-size: 0.9375rem;"><strong>Custo:</strong> <span class="brl">R$ 502-2.309</span>/mês ($100-460)</p>
+      </div>
+      <div class="plan-card">
+        <h4 style="color: var(--gray-600);">C) Google Antigravity</h4>
+        <p style="font-size: 0.8125rem; color: var(--text-muted); margin-bottom: 8px;">Plano: Pro <span class="brl">R$ 100</span> + AI Credits</p>
+        <ul>
+          <li>Free tier insuficiente (20 req/dia)</li>
+          <li>Pro com ~100/dia pode ser pouco para 8h</li>
+          <li>Ultra necessário para uso pesado</li>
+          <li>Maior contexto (1M) útil para bases grandes</li>
+        </ul>
+        <p style="margin-top: 10px; font-size: 0.9375rem;"><strong>Custo:</strong> <span class="brl">R$ 100-1.381</span>/mês ($20-275)</p>
+      </div>
+    </div>
+
+    <h3>Recomendação por Perfil</h3>
+    <div class="card">
+      <ul>
+        <li><strong>Desenvolvedor full-stack</strong> (refatorações complexas): <span style="color: var(--black); font-weight: 700;">Claude Code Max 5x (<span class="brl">R$ 502</span>/mês)</span></li>
+        <li><strong>Tarefas paralelas</strong>: <span style="color: var(--red); font-weight: 700;">OpenAI Codex Pro (<span class="brl">R$ 1.004</span>/mês)</span></li>
+        <li><strong>Ecossistema Google</strong>: <span style="color: var(--gray-600); font-weight: 700;">Antigravity Pro (<span class="brl">R$ 100</span>/mês) + Créditos</span></li>
+        <li><strong>Melhor custo-benefício 8h/dia</strong>: <span style="color: var(--black); font-weight: 700;">Claude Code Max 5x (<span class="brl">R$ 502</span>/mês)</span></li>
+        <li><strong>Orçamento limitado (<span class="brl">R$ 100</span>/mês)</strong>: <span style="color: var(--red); font-weight: 700;">OpenAI Codex Plus (já incluso no ChatGPT Plus)</span></li>
+        <li><strong>Equipe (5+ devs)</strong>: <span style="color: var(--red); font-weight: 700;">ChatGPT Business (<span class="brl">R$ 126-151</span>/assento/mês)</span> ou <span style="color: var(--black); font-weight: 700;">Claude Team Premium (<span class="brl">R$ 502-753</span>/assento/mês)</span></li>
+      </ul>
+    </div>
+
+    <div class="card" style="background: var(--gray-100); border-color: var(--black);">
+      <h4>Estratégia Híbrida Recomendada (4 ferramentas)</h4>
+      <p>Muitos desenvolvedores em 2026 usam múltiplas ferramentas em paralelo:</p>
+      <ul>
+        <li><strong>OpenCode</strong> como base diária gratuita (BYOK / Copilot / ChatGPT)</li>
+        <li><strong>Claude Code</strong> para design e edições cirúrgicas (qualidade)</li>
+        <li><strong>OpenAI Codex</strong> para trabalho bulk paralelo (quantidade)</li>
+        <li><strong>Antigravity</strong> para prototipação rápida e contexto grande</li>
+      </ul>
+      <p style="margin-top: 10px;">Custo mensal típico: <strong><span class="brl">R$ 50-652</span>/mês</strong> (vs R$ 502-2.309 só Claude Code). Retorno: aumento de produtividade de <strong>21%+</strong> (estudos 2026).</p>
+    </div>
+  </section>
+
+  <!-- 8. PLANOS DETALHADOS -->
+  <section id="planos-detalhados">
+    <h2 class="section-title">8. Planos Detalhados por Empresa</h2>
+
+    <h3 style="color: var(--red);">OpenAI — Todos os Planos</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plano</th><th>Preço</th><th>Modelos</th><th>Codex</th><th>Contexto</th><th>Storage</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>R$ 0</td><td>GPT-5.5 Instant</td><td>Limitado</td><td>27K</td><td>500 MB</td></tr>
+          <tr><td>Go</td><td><span class="brl">R$ 40</span> ($8)</td><td>GPT-5.5 Instant</td><td>Limitado</td><td>54K</td><td>4 GB</td></tr>
+          <tr><td>Plus</td><td><span class="brl">R$ 100</span> ($20)</td><td>GPT-5.5 Thinking</td><td><span class="tag tag-yes">Incluso</span></td><td>54K/256K</td><td>20 GB</td></tr>
+          <tr><td>Pro</td><td><span class="brl">R$ 502</span> ($100)</td><td>GPT-5.5 Pro</td><td>Expandido</td><td>128K/400K</td><td>100 GB</td></tr>
+          <tr><td>Pro Max</td><td><span class="brl">R$ 1.004</span> ($200)</td><td>Todos</td><td>Máximo</td><td>128K/400K</td><td>100 GB</td></tr>
+          <tr><td>Business</td><td><span class="brl">R$ 126-151</span>/u ($25-30)</td><td>Ilimitado</td><td><span class="tag tag-yes">Incluso</span></td><td>54K/256K</td><td>20 GB</td></tr>
+          <tr><td>Enterprise</td><td>Sob consulta</td><td>Todos + personalizados</td><td><span class="tag tag-yes">Incluso</span></td><td>128K+</td><td>Sob consulta</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: var(--black);">Anthropic — Todos os Planos</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plano</th><th>Preço</th><th>Modelos</th><th>Claude Code</th><th>Claude Cowork</th><th>Diferencial</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>R$ 0</td><td>Sonnet 4.6</td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Não</span></td><td>Artefatos, MCP remoto</td></tr>
+          <tr><td>Pro</td><td><span class="brl">R$ 85-100</span> ($17-20)</td><td>Opus 4.6, Sonnet, Haiku</td><td><span class="tag tag-yes">Incluso</span></td><td><span class="tag tag-yes">Incluso</span></td><td>Research, MS 365, Skills</td></tr>
+          <tr><td>Max 5x</td><td><span class="brl">R$ 502</span> ($100)</td><td>Opus 4.6+</td><td><span class="tag tag-yes">Incluso</span></td><td><span class="tag tag-yes">Incluso</span></td><td>5x mais uso, acesso antecipado</td></tr>
+          <tr><td>Max 20x</td><td><span class="brl">R$ 1.004</span> ($200)</td><td>Opus 4.7</td><td><span class="tag tag-yes">Incluso</span></td><td><span class="tag tag-yes">Incluso</span></td><td>20x mais uso, prioridade máx</td></tr>
+          <tr><td>Team Standard</td><td><span class="brl">R$ 100-126</span>/u ($20-25)</td><td>Opus, Sonnet, Haiku</td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Não</span></td><td>SSO, central billing</td></tr>
+          <tr><td>Team Premium</td><td><span class="brl">R$ 502-628</span>/u ($100-125)</td><td>Opus, Sonnet, Haiku</td><td><span class="tag tag-yes">Incluso</span></td><td><span class="tag tag-yes">Incluso</span></td><td>5x Team Std, deployment</td></tr>
+          <tr><td>Enterprise</td><td>Sob consulta</td><td>Todos</td><td><span class="tag tag-yes">Incluso</span></td><td><span class="tag tag-yes">Incluso</span></td><td>SCIM, RBAC, HIPAA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: var(--gray-600);">Google Antigravity — Todos os Planos</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plano</th><th>Preço</th><th>Req/dia</th><th>Modelos</th><th>Créditos</th><th>Diferencial</th></tr></thead>
+        <tbody>
+          <tr><td>Free Preview</td><td>R$ 0</td><td>~20</td><td>Todos (limitados)</td><td>0</td><td>5 agentes, Chrome, MCP</td></tr>
+          <tr><td>AI Pro</td><td><span class="brl">R$ 100</span> ($20)</td><td>~100</td><td>Todos</td><td>~1.000/mês</td><td>Fila prioritária</td></tr>
+          <tr><td>Ultra</td><td><span class="brl">R$ 502</span> ($100)</td><td>5x Pro</td><td>Todos + experimental</td><td>Inclusos</td><td>NOVO (I/O 2026)</td></tr>
+          <tr><td>Ultra Max</td><td><span class="brl">R$ 1.004</span> ($200)</td><td>Ilimitado</td><td>Todos + Gemini Ultra</td><td>25.000/mês</td><td>Sem limite semanal</td></tr>
+          <tr><td>Créditos</td><td><span class="brl">R$ 126</span>/2.5K ($25)</td><td>—</td><td>Todos</td><td>2.500</td><td>Pay-as-you-go</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 9. FERRAMENTAS -->
+  <section id="ferramentas">
+    <h2 class="section-title">9. Ferramentas Completas por Ecossistema</h2>
+
+    <div class="plan-grid">
+      <div class="plan-card" style="border-color: var(--red);">
+        <h3 style="color: var(--red);">◆ OpenAI</h3>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li>ChatGPT (Web, Mobile, Desktop)</li>
+          <li>Codex CLI (open-source)</li>
+          <li>Codex Desktop (macOS, Windows)</li>
+          <li>Codex IDE Extension (VS Code)</li>
+          <li>Codex Cloud (assíncrono)</li>
+          <li>Codex Mobile (iOS, Android)</li>
+          <li>Computer Use (Win, Mac)</li>
+          <li>Goal Mode · Appshots</li>
+          <li>Sub-agents (8 paralelos)</li>
+          <li>Code Reviews automáticos</li>
+          <li>DALL-E (imagens)</li>
+          <li>Sora (vídeo)</li>
+          <li>Whisper (speech-to-text)</li>
+          <li>API Platform (GPT-5.5, etc.)</li>
+          <li>Batch API (-50%)</li>
+          <li>Fine-tuning</li>
+          <li>Canvas · GPTs · Tasks</li>
+          <li>Deep Research</li>
+          <li>60+ conectores</li>
+        </ul>
+      </div>
+      <div class="plan-card" style="border-color: var(--black);">
+        <h3 style="color: var(--black);">◆ Anthropic</h3>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li>Claude Chat (Web, Mobile, Desktop)</li>
+          <li>Artefatos · Projetos</li>
+          <li>Research mode</li>
+          <li>Skills · Memória</li>
+          <li>Extended thinking</li>
+          <li>Claude Code CLI</li>
+          <li>Claude Code VS Code extension</li>
+          <li>Claude Code JetBrains extension</li>
+          <li>Claude Code web (claude.ai/code)</li>
+          <li>Claude Code iOS</li>
+          <li>Claude Code no Slack</li>
+          <li>Agent Teams (sub-agentes)</li>
+          <li>Hooks · Routines</li>
+          <li>CLAUDE.md (memória)</li>
+          <li>Remote Control (celular)</li>
+          <li>Claude Cowork (agente desktop)</li>
+          <li>Managed Agents API</li>
+          <li>MCP · Agent SDK</li>
+          <li>Claude for MS 365</li>
+          <li>Claude for Chrome · Slack</li>
+        </ul>
+      </div>
+      <div class="plan-card" style="border-color: var(--gray-500);">
+        <h3 style="color: var(--gray-600);">◆ Google</h3>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li>Antigravity 2.0 Desktop App</li>
+          <li>Manager View (orquestração)</li>
+          <li>Editor View (IDE padrão)</li>
+          <li>5+ agentes paralelos nativos</li>
+          <li>Navegador Chrome integrado (CDP)</li>
+          <li>Agendamento de tarefas</li>
+          <li>Voz nativa</li>
+          <li>Artefatos verificáveis</li>
+          <li>MCP · Skills · Workflows</li>
+          <li>AGENTS.md / GEMINI.md</li>
+          <li>Extensões VS Code (Open VSX)</li>
+          <li>Antigravity CLI (agy) open-source</li>
+          <li>Antigravity SDK</li>
+          <li>Managed Agents API</li>
+          <li>Google AI Studio</li>
+          <li>Gemini Chat (Web, Mobile)</li>
+          <li>Gemini no Workspace</li>
+          <li>Gemini API</li>
+        </ul>
+      </div>
+      <div class="plan-card" style="border-color: var(--red);">
+        <h3 style="color: var(--red);">✦ OpenCode</h3>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li>OpenCode CLI (MIT, código total)</li>
+          <li>VS Code Extension (nativa)</li>
+          <li>OpenCode Go (R$ 50/mês)</li>
+          <li>OpenCode Zen (R$ 100/mês)</li>
+          <li>Desktop App (Win, Mac, Linux beta)</li>
+          <li>LSP nativo no terminal</li>
+          <li>Modelos locais (Ollama, llama.cpp)</li>
+          <li>75+ providers de LLM</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. COMUNIDADE -->
+  <section id="comunidade">
+    <h2 class="section-title">10. Voz da Comunidade</h2>
+
+    <div class="plan-grid">
+      <div class="plan-card" style="border-color: var(--red);">
+        <h4 style="color: var(--red);">▲ OpenAI Codex — 8.3/10</h4>
+        <div class="quote">"Melhor custo-benefício para quem já usa ChatGPT"</div>
+        <div class="quote">"Codex no Plus (<span class="brl">R$ 100</span>) é o melhor negócio, se você não usar demais"</div>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li><span class="tag tag-yes">+</span> Codex gratuito no Plus</li>
+          <li><span class="tag tag-yes">+</span> Assíncrono: dispara e volta depois</li>
+          <li><span class="tag tag-yes">+</span> Ecossistema mais maduro</li>
+          <li><span class="tag tag-no">−</span> Janela de 5h frustrante</li>
+          <li><span class="tag tag-no">−</span> Sem mid-task steering</li>
+          <li><span class="tag tag-no">−</span> Planos confusos</li>
+        </ul>
+      </div>
+      <div class="plan-card" style="border-color: var(--black);">
+        <h4 style="color: var(--black);">▲ Claude Code — 7.8/10</h4>
+        <div class="quote">"Melhor qualidade, mas precisa do Max para uso diário"</div>
+        <div class="quote">"Se você programa o dia todo, Max 5x (<span class="brl">R$ 502</span>) é o mínimo"</div>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li><span class="tag tag-yes">+</span> Melhor qualidade de código</li>
+          <li><span class="tag tag-yes">+</span> Modo autônomo confiável</li>
+          <li><span class="tag tag-yes">+</span> CLAUDE.md é diferencial</li>
+          <li><span class="tag tag-no">−</span> Sem free tier para Code</li>
+          <li><span class="tag tag-no">−</span> API cara (<span class="brl">R$ 75,30-125,50</span>/output)</li>
+          <li><span class="tag tag-no">−</span> Team Standard não inclui Code</li>
+        </ul>
+      </div>
+      <div class="plan-card" style="border-color: var(--gray-500);">
+        <h4 style="color: var(--gray-600);">▲ Antigravity — 6/10 valor</h4>
+        <div class="quote">"Maior potencial, mas confiança destruída pelos cortes"</div>
+        <div class="quote">"Quando funciona, é mágico. Quando não, é frustrante."</div>
+        <ul style="padding-left: 16px; margin-top: 10px; font-size: 0.8125rem;">
+          <li><span class="tag tag-yes">+</span> 1M tokens contexto</li>
+          <li><span class="tag tag-yes">+</span> 4x mais rápido</li>
+          <li><span class="tag tag-yes">+</span> Multi-modelo nativo</li>
+          <li><span class="tag tag-no">−</span> Free tier colapsou 92%</li>
+          <li><span class="tag tag-no">−</span> Lockout de 7 dias no Pro</li>
+          <li><span class="tag tag-no">−</span> Créditos opacos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Citações Marcantes da Comunidade</h4>
+      <ul>
+        <li>"Antigravity Free é bom para testar, não para usar todo dia"</li>
+        <li>"O Ultra custa <span class="brl">R$ 1.255</span>/mês e ainda tem lockout — é piada" — Reddit r/google_antigravity</li>
+        <li>"Melhor IDE com IA em potencial, pior em execução" — The Register</li>
+        <li>"Claude Code é o melhor 'senior pair programmer' que já usei" — Hacker News</li>
+        <li>"Custo real do Claude Code: <span class="brl">R$ 502-2.309</span>/mês para uso profissional intenso" — Comunidade</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 11. VALOR -->
+  <section id="valor">
+    <h2 class="section-title">11. Análise de Valor</h2>
+
+    <h3>Melhor Custo-Benefício por Categoria</h3>
+    <div class="winner-box">
+      <div class="winner-item"><div class="cat">Orçamento Zero</div><div class="val" style="font-size: 0.8125rem; color: var(--red);">OpenCode BYOK (R$ 0)</div><div style="font-size: 0.6875rem; color: var(--text-muted);">75+ modelos, todas features</div></div>
+      <div class="winner-item"><div class="cat">Melhor R$ 50/mês</div><div class="val" style="font-size: 0.8125rem; color: var(--red);">OpenCode Go</div><div style="font-size: 0.6875rem; color: var(--text-muted);">3 modelos inclusos sem API keys</div></div>
+      <div class="winner-item"><div class="cat">Melhor R$ 100/mês Geral</div><div class="val" style="font-size: 0.8125rem;">Empate técnico</div><div style="font-size: 0.6875rem; color: var(--text-muted);">Claude Pro vs ChatGPT Plus vs Zen</div></div>
+      <div class="winner-item"><div class="cat">Melhor R$ 100 Coding</div><div class="val" style="font-size: 0.8125rem; color: var(--black);">Claude Pro</div><div style="font-size: 0.6875rem; color: var(--text-muted);">Claude Code incluso nativo</div></div>
+      <div class="winner-item"><div class="cat">Melhor R$ 502/mês</div><div class="val" style="font-size: 0.8125rem; color: var(--black);">Claude Max 5x</div><div style="font-size: 0.6875rem; color: var(--text-muted);">Qualidade + 5x uso</div></div>
+      <div class="winner-item"><div class="cat">Melhor R$ 1.004/mês</div><div class="val" style="font-size: 0.8125rem;">Depende do uso</div><div style="font-size: 0.6875rem; color: var(--text-muted);">Claude Max 20x vs ChatGPT Pro</div></div>
+      <div class="winner-item"><div class="cat">Melhor para Equipes</div><div class="val" style="font-size: 0.8125rem; color: var(--red);">ChatGPT Business <span class="brl">R$ 126</span>/u</div><div style="font-size: 0.6875rem; color: var(--text-muted);">Codex + ChatGPT incluso</div></div>
+    </div>
+
+    <h3>Valor Real em Reais (Consenso da Comunidade)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plano</th><th>Preço BRL</th><th>Preço USD</th><th>Ferramentas</th><th>Qualid. Código</th><th>Valor Geral</th></tr></thead>
+        <tbody>
+          <tr><td>ChatGPT Free</td><td>R$ 0</td><td>$0</td><td>★★★★☆</td><td>★★★☆☆</td><td><strong>8/10</strong></td></tr>
+          <tr><td>ChatGPT Go</td><td><span class="brl">R$ 40</span></td><td>$8</td><td>★★★☆☆</td><td>★★☆☆☆</td><td>7/10</td></tr>
+          <tr><td style="color: var(--red); font-weight: 700;">ChatGPT Plus</td><td><span class="brl">R$ 100</span></td><td>$20</td><td>★★★★★</td><td>★★★★☆</td><td><strong style="color: var(--pro);">9/10</strong></td></tr>
+          <tr><td>ChatGPT Pro</td><td><span class="brl">R$ 502</span></td><td>$100</td><td>★★★★★</td><td>★★★★☆</td><td>7/10</td></tr>
+          <tr><td>ChatGPT Pro Max</td><td><span class="brl">R$ 1.004</span></td><td>$200</td><td>★★★★★</td><td>★★★★☆</td><td>7/10</td></tr>
+          <tr><td style="color: var(--red); font-weight: 700;">ChatGPT Business</td><td><span class="brl">R$ 126</span>/u</td><td>$25/u</td><td>★★★★★</td><td>★★★★☆</td><td><strong style="color: var(--pro);">9/10</strong></td></tr>
+          <tr><td>Claude Free</td><td>R$ 0</td><td>$0</td><td>★★☆☆☆</td><td>★★★★☆</td><td>7/10</td></tr>
+          <tr><td style="color: var(--black); font-weight: 700;">Claude Pro</td><td><span class="brl">R$ 100</span></td><td>$20</td><td>★★★★☆</td><td>★★★★★</td><td><strong>8/10</strong></td></tr>
+          <tr><td>Claude Max 5x</td><td><span class="brl">R$ 502</span></td><td>$100</td><td>★★★★☆</td><td>★★★★★</td><td><strong>8/10</strong></td></tr>
+          <tr><td>Claude Max 20x</td><td><span class="brl">R$ 1.004</span></td><td>$200</td><td>★★★★☆</td><td>★★★★★</td><td>7/10</td></tr>
+          <tr><td>Team Standard</td><td><span class="brl">R$ 100-126</span>/u</td><td>$20-25/u</td><td>★★★☆☆</td><td>★★★★★</td><td class="dim">5/10</td></tr>
+          <tr><td>Team Premium</td><td><span class="brl">R$ 502-628</span>/u</td><td>$100-125/u</td><td>★★★★★</td><td>★★★★★</td><td>7/10</td></tr>
+          <tr><td style="color: var(--red); font-weight: 700;">OpenCode BYOK</td><td>R$ 0</td><td>$0</td><td>★★★★★</td><td>★★★★☆</td><td><strong style="color: var(--pro);">9/10</strong></td></tr>
+          <tr><td style="color: var(--red); font-weight: 700;">OpenCode Go</td><td><span class="brl">R$ 50</span></td><td>$10</td><td>★★★★☆</td><td>★★★★☆</td><td><strong style="color: var(--pro);">9/10</strong></td></tr>
+          <tr><td>OpenCode Zen</td><td><span class="brl">R$ 100</span></td><td>$20</td><td>★★★★★</td><td>★★★★☆</td><td><strong>8/10</strong></td></tr>
+          <tr><td>Antigravity Free</td><td>R$ 0</td><td>$0</td><td>★★★★★</td><td>★★★☆☆</td><td>6/10</td></tr>
+          <tr><td>Google AI Pro</td><td><span class="brl">R$ 100</span></td><td>$20</td><td>★★★☆☆</td><td>★★★☆☆</td><td>6/10</td></tr>
+          <tr><td>Google Ultra</td><td><span class="brl">R$ 502</span></td><td>$100</td><td>★★★★☆</td><td>★★★★☆</td><td>6/10</td></tr>
+          <tr><td>Google Ultra Max</td><td><span class="brl">R$ 1.004</span></td><td>$200</td><td>★★★★★</td><td>★★★★☆</td><td class="dim">5/10</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FONTES -->
+  <!-- 12. ALTERNATIVAS -->
+  <section id="alternativas">
+    <h2 class="section-title">12. Alternativas de Codificação IA</h2>
+
+    <p>Além das 4 ferramentas principais analisadas nesta pesquisa, existem diversas outras plataformas de codificação IA com acesso gratuito e planos pagos. Abaixo, 8 alternativas com seus diferenciais, preços em <span class="brl">BRL</span> e perfis recomendados.</p>
+
+    <div class="plan-grid">
+
+      <!-- CURSOR -->
+      <div class="plan-card" style="border-color: var(--red);">
+        <h3 style="color: var(--red); margin: 0 0 4px 0;">✦ Cursor</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Anysphere — IDE nativa IA (fork VS Code)</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Hobby:</strong> <span class="brl">R$ 0</span> (2.000 completions/mês)</li>
+          <li><strong>Pro:</strong> <span class="brl">R$ 100</span>/mês ($20) — Auto + Tab ilimitados</li>
+          <li><strong>Pro+:</strong> <span class="brl">R$ 301</span>/mês ($60) — 3× créditos</li>
+          <li><strong>Ultra:</strong> <span class="brl">R$ 1.004</span>/mês ($200) — power user</li>
+          <li><strong>Teams:</strong> <span class="brl">R$ 201</span>/usuário/mês ($40)</li>
+          <li><strong>Estudantes:</strong> 1 ano de Pro grátis (.edu verificado)</li>
+          <li>Multi-modelo (Claude, GPT, Gemini), Composer multi-arquivo</li>
+          <li>500K+ devs, 180K no r/cursor</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--red); font-size: 0.75rem;">Experiência premium de coding assistida</div>
+        </div>
+      </div>
+
+      <!-- WINDSURF -->
+      <div class="plan-card" style="border-color: var(--red);">
+        <h3 style="color: var(--red); margin: 0 0 4px 0;">✦ Windsurf</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Codeium / Cognition — IDE IA + plugin JetBrains</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Free:</strong> <span class="brl">R$ 0</span> — Completions ilimitadas, Cascade limitado</li>
+          <li><strong>Pro:</strong> <span class="brl">R$ 75</span>/mês ($15) — Cascade ilimitado, sem créditos</li>
+          <li><strong>Teams:</strong> <span class="brl">R$ 176-201</span>/u/mês ($35-40)</li>
+          <li><strong>Max:</strong> <span class="brl">R$ 1.004</span>/mês ($200) — power user</li>
+          <li>1M+ usuários, 70M+ linhas/dia, 40+ IDEs</li>
+          <li>Latência &lt;200ms, zero data retention</li>
+          <li>Free tier mais generoso do mercado</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--red); font-size: 0.75rem;">Free tier ilimitado + velocidade</div>
+        </div>
+      </div>
+
+      <!-- AIDER -->
+      <div class="plan-card" style="border-color: var(--black);">
+        <h3 style="color: var(--black); margin: 0 0 4px 0;">✦ Aider</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Paul Gauthier — CLI open-source (Apache 2.0)</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Único plano:</strong> <span class="brl">R$ 0</span> (código 100% livre)</li>
+          <li>Paga só API do modelo (DeepSeek: <span class="brl">~R$ 5-15</span>/mês)</li>
+          <li>Git-first: commits automáticos a cada mudança</li>
+          <li>Mapas de repositório para contexto do codebase</li>
+          <li>Modelos locais (Ollama): <span class="brl">R$ 0</span></li>
+          <li>35K+ stars no GitHub</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--black); font-size: 0.75rem;">CLI purista + Git-first + orçamento zero</div>
+        </div>
+      </div>
+
+      <!-- CONTINUE.DEV -->
+      <div class="plan-card" style="border-color: var(--black);">
+        <h3 style="color: var(--black); margin: 0 0 4px 0;">✦ Continue.dev</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Continue Dev Inc — Extensão IDE open-source (Apache 2.0)</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Open Source:</strong> <span class="brl">R$ 0</span> (BYOK — você paga a API)</li>
+          <li><strong>Models Add-On:</strong> <span class="brl">R$ 151</span>/mês ($30) — sem gerenciar chaves</li>
+          <li>100+ modelos suportados (Claude, GPT, Gemini, Ollama)</li>
+          <li>Agent Mode (2026) para tarefas multi-etapa</li>
+          <li>@codebase — contexto do projeto inteiro</li>
+          <li>2.5M instalações VS Code, 32K+ stars GitHub</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--black); font-size: 0.75rem;">Open-source total + liberdade de modelos</div>
+        </div>
+      </div>
+
+      <!-- GITHUB COPILOT -->
+      <div class="plan-card" style="border-color: var(--red);">
+        <h3 style="color: var(--red); margin: 0 0 4px 0;">✦ GitHub Copilot</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Microsoft — Assistente de codificação (extensão IDE)</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Free:</strong> <span class="brl">R$ 0</span> (2.000 completions + 50 premium req/mês)</li>
+          <li><strong>Pro:</strong> <span class="brl">R$ 50</span>/mês ($10) — ilimitado, 300 premium req</li>
+          <li><strong>Pro+:</strong> <span class="brl">R$ 196</span>/mês ($39) — 1.500 premium req, Opus</li>
+          <li><strong>Business:</strong> <span class="brl">R$ 95</span>/u/mês ($19) — org controls</li>
+          <li><strong>Enterprise:</strong> <span class="brl">R$ 196</span>/u/mês ($39) — fine-tuning privado</li>
+          <li>20M+ usuários, 90% Fortune 100</li>
+          <li>⚠ Migrando para AI Credits (Junho 2026)</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--red); font-size: 0.75rem;">Ecosystema GitHub + $50/mês mais barato</div>
+        </div>
+      </div>
+
+      <!-- AMAZON Q -->
+      <div class="plan-card" style="border-color: var(--gray-600);">
+        <h3 style="color: var(--gray-600); margin: 0 0 4px 0;">✦ Amazon Q Developer</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">AWS — Assistente de codificação + cloud</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Free:</strong> <span class="brl">R$ 0</span> (perpétuo — 50 agentic req/mês)</li>
+          <li><strong>Pro:</strong> <span class="brl">R$ 95</span>/u/mês ($19) — 1.000 agentic req</li>
+          <li>Code Transformation: Java 8→17 automático</li>
+          <li>Security Scanning integrado (OWASP Top 10)</li>
+          <li>Integração nativa AWS (IAM, Lambda, CDK)</li>
+          <li>Evolução do AWS CodeWhisperer</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--gray-600); font-size: 0.75rem;">Times AWS-native + segurança inclusa</div>
+        </div>
+      </div>
+
+      <!-- CLINE -->
+      <div class="plan-card" style="border-color: var(--black);">
+        <h3 style="color: var(--black); margin: 0 0 4px 0;">✦ Cline</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">Community-driven — Agente autônomo (sidebar VS Code)</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Único plano:</strong> <span class="brl">R$ 0</span> (open-source Apache 2.0)</li>
+          <li>Plan/Act mode: separa planejamento da execução</li>
+          <li>Computer Use: verifica UI em browser real</li>
+          <li>.clinerules: padrões de código versionados</li>
+          <li>Suporta Anthropic, OpenAI, Google, AWS, Azure, Ollama</li>
+          <li>50K+ stars no GitHub</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--black); font-size: 0.75rem;">Agentes autônomos + Computer Use</div>
+        </div>
+      </div>
+
+      <!-- MINIMAX CODE -->
+      <div class="plan-card" style="border-color: var(--gray-600);">
+        <h3 style="color: var(--gray-600); margin: 0 0 4px 0;">✦ MiniMax Code</h3>
+        <div style="font-size: 0.75rem; color: var(--gray-500); margin-bottom: 8px;">MiniMax — Modelo de codificação (API + agente)</div>
+        <ul style="padding-left: 16px; font-size: 0.8125rem;">
+          <li><strong>Trial:</strong> <span class="brl">R$ 0</span> (créditos iniciais via API)</li>
+          <li><strong>Starter:</strong> <span class="brl">R$ 50</span>/mês ($10) — 600 req/5h</li>
+          <li><strong>Plus:</strong> <span class="brl">R$ 100</span>/mês ($20) — 1.500 req/5h</li>
+          <li><strong>Max:</strong> <span class="brl">R$ 402</span>/mês (~$80) — 4.500 req/5h</li>
+          <li>Modelo M2.7: 230B parâmetros MoE</li>
+          <li>100+ TPS (M2.7-highspeed)</li>
+          <li>1M tokens de contexto (M3)</li>
+        </ul>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">Melhor para</div>
+          <div class="val" style="color: var(--gray-600); font-size: 0.75rem;">API barata + velocidade extrema</div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>Tabela Comparativa Rápida</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Ferramenta</th><th>Free</th><th>Pago (USD)</th><th>Pago (BRL)</th><th>Open-Source</th><th>IDE Nativa</th><th>Modelos</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Cursor</strong></td><td><span class="tag tag-yes">Hobby</span></td><td>$20/mês</td><td><span class="brl">R$ 100</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-yes">Sim</span></td><td>3-4</td></tr>
+          <tr><td><strong>Windsurf</strong></td><td><span class="tag tag-yes">Free</span></td><td>$15/mês</td><td><span class="brl">R$ 75</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-yes">Sim</span></td><td>Vários</td></tr>
+          <tr><td><strong>Aider</strong></td><td><span class="tag tag-yes">Total</span></td><td>N/A (BYOK)</td><td><span class="brl">R$ 0</span></td><td><span class="tag tag-yes">Apache 2</span></td><td><span class="tag tag-no">CLI</span></td><td>Todos</td></tr>
+          <tr><td><strong>Continue.dev</strong></td><td><span class="tag tag-yes">Total</span></td><td>$30/mês</td><td><span class="brl">R$ 151</span></td><td><span class="tag tag-yes">Apache 2</span></td><td><span class="tag tag-no">Extensão</span></td><td>100+</td></tr>
+          <tr><td><strong>GitHub Copilot</strong></td><td><span class="tag tag-yes">Free</span></td><td>$10/mês</td><td><span class="brl">R$ 50</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Extensão</span></td><td>3-4</td></tr>
+          <tr><td><strong>Amazon Q</strong></td><td><span class="tag tag-yes">Free</span></td><td>$19/u/mês</td><td><span class="brl">R$ 95</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">Extensão</span></td><td>Proprietário</td></tr>
+          <tr><td><strong>Cline</strong></td><td><span class="tag tag-yes">Total</span></td><td>N/A (BYOK)</td><td><span class="brl">R$ 0</span></td><td><span class="tag tag-yes">Apache 2</span></td><td><span class="tag tag-no">Extensão</span></td><td>Todos</td></tr>
+          <tr><td><strong>MiniMax Code</strong></td><td><span class="tag tag-warn">Trial</span></td><td>$10/mês</td><td><span class="brl">R$ 50</span></td><td><span class="tag tag-no">Não</span></td><td><span class="tag tag-no">API</span></td><td>Próprio</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Melhor Alternativa por Perfil</h3>
+    <div class="winner-box">
+      <div class="winner-item"><div class="cat">Orçamento Zero (BYOK)</div><div class="val" style="color: var(--black);">Continue.dev / Aider / Cline</div></div>
+      <div class="winner-item"><div class="cat">Orçamento Zero (grátis)</div><div class="val" style="color: var(--gray-600);">Windsurf Free</div></div>
+      <div class="winner-item"><div class="cat">Melhor $10/mês</div><div class="val" style="color: var(--red);">GitHub Copilot Pro</div></div>
+      <div class="winner-item"><div class="cat">Melhor $15-20/mês</div><div class="val" style="color: var(--gray-600);">Windsurf Pro / Cursor Pro</div></div>
+      <div class="winner-item"><div class="cat">Melhor Open-Source</div><div class="val" style="color: var(--black);">Continue.dev (Apache 2.0)</div></div>
+      <div class="winner-item"><div class="cat">Melhor para AWS</div><div class="val" style="color: var(--gray-600);">Amazon Q Developer</div></div>
+      <div class="winner-item"><div class="cat">Agente Autônomo</div><div class="val" style="color: var(--black);">Cline (Plan/Act)</div></div>
+      <div class="winner-item"><div class="cat">API mais rápida</div><div class="val" style="color: var(--gray-600);">MiniMax Code (100+ TPS)</div></div>
+      <div class="winner-item"><div class="cat">Estudante</div><div class="val" style="color: var(--red);">Cursor Pro 1 ano grátis</div></div>
+      <div class="winner-item"><div class="cat">CLI purista</div><div class="val" style="color: var(--black);">Aider (Git-first)</div></div>
+    </div>
+
+    <p style="margin-top: 16px; font-size: 0.8125rem; color: var(--gray-500);">
+      Dados coletados em Maio/Junho 2026. Preços em USD convertidos para BRL à taxa de <span class="brl">1 USD = R$ 5,02</span>.
+      Consulte o arquivo <strong>alternativas.txt</strong> para a pesquisa completa com fontes.
+    </p>
+  </section>
+
+  <!-- 13. OLLAMA & MODELOS LOCAIS -->
+  <section id="ollama">
+    <h2 class="section-title">13. Ollama & Modelos Locais para Codificação</h2>
+
+    <p>O <strong>Ollama</strong> é um framework open-source (MIT) que permite rodar LLMs localmente com um único comando. Em 2026, alcançou <strong>52M downloads mensais</strong> (520x desde 2023) e modelos open-source como Qwen 2.5 Coder 32B atingem <strong>92,7% HumanEval</strong> — comparável ao GPT-4o. A stack <strong>Ollama + OpenCode</strong> oferece um agente de codificação IA completamente gratuito, privado e offline.</p>
+
+    <div class="plan-grid">
+
+      <!-- VISÃO GERAL -->
+      <div class="plan-card" style="border-color: var(--black); grid-column: 1 / -1;">
+        <h3 style="color: var(--black); margin: 0 0 8px 0;">Visão Geral do Ollama</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 0.8125rem;">
+          <div>
+            <p><strong>Site:</strong> <a href="https://ollama.com" style="color: var(--red);">ollama.com</a></p>
+            <p><strong>GitHub:</strong> 172K+ stars, 16.2K forks</p>
+            <p><strong>Versão:</strong> v0.24.0 (Maio 2026)</p>
+            <p><strong>Licença:</strong> MIT</p>
+            <p><strong>Linguagem:</strong> Go + C</p>
+            <p><strong>Modelos:</strong> 300+ (Llama, Qwen, Mistral, DeepSeek, Gemma, Phi, etc.)</p>
+          </div>
+          <div>
+            <p><strong>API:</strong> <code>http://localhost:11434</code> (OpenAI-compatível)</p>
+            <p><strong>Comando:</strong> <code>ollama pull qwen2.5-coder:7b</code></p>
+            <p><strong>SO:</strong> Windows 10+, macOS 11+, Linux (glibc 2.31+)</p>
+            <p><strong>GPU:</strong> NVIDIA CUDA, AMD ROCm/Vulkan, Apple Metal</p>
+            <p><strong>Quantização:</strong> Q4, Q5, Q8, FP16 automática</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- REQUISITOS -->
+      <div class="plan-card" style="border-color: var(--red);">
+        <h4 style="color: var(--red); margin: 0 0 6px 0;">Requisitos de Hardware</h4>
+        <table style="width: 100%; font-size: 0.75rem; border-collapse: collapse;">
+          <tr><th style="text-align: left; padding: 4px;">Nível</th><th style="text-align: left; padding: 4px;">RAM</th><th style="text-align: left; padding: 4px;">GPU</th><th style="text-align: left; padding: 4px;">Modelos</th></tr>
+          <tr><td style="padding: 4px;">Mínimo</td><td style="padding: 4px;">8GB</td><td style="padding: 4px;">Nenhuma</td><td style="padding: 4px;">1B-3B (3-8 tok/s)</td></tr>
+          <tr><td style="padding: 4px;">Recomendado</td><td style="padding: 4px;">16GB</td><td style="padding: 4px;">RTX 3060 12GB</td><td style="padding: 4px;">7B-14B (30-60 tok/s)</td></tr>
+          <tr><td style="padding: 4px;">Ótimo</td><td style="padding: 4px;">32-64GB</td><td style="padding: 4px;">RTX 4090 24GB</td><td style="padding: 4px;">32B+ (interativo)</td></tr>
+        </table>
+        <div class="winner-item" style="margin-top: 8px; padding: 6px; background: #f5f5f5; border-radius: 6px;">
+          <div class="cat">VRAM por modelo (Q4)</div>
+          <div class="val" style="color: var(--red); font-size: 0.7rem;">
+            7B=~6GB | 14B=~10GB | 32B=~22GB | 70B=~42GB
+          </div>
+        </div>
+      </div>
+
+      <!-- MODELOS TOP -->
+      <div class="plan-card" style="border-color: var(--black);">
+        <h4 style="color: var(--black); margin: 0 0 6px 0;">Top 5 Modelos para Código</h4>
+        <ol style="padding-left: 18px; font-size: 0.75rem; margin: 0;">
+          <li><strong>Qwen 2.5 Coder 32B</strong> — 92,7% HumanEval, 22GB VRAM, Apache 2.0</li>
+          <li><strong>DeepSeek R1 32B</strong> — Chain-of-thought, 20GB VRAM, MIT</li>
+          <li><strong>Qwen3 Coder 30B</strong> — Agentes + Tool calling, 18GB VRAM</li>
+          <li><strong>Codestral 22B</strong> — 95,3% FIM (autocomplete), 14-16GB</li>
+          <li><strong>Qwen 2.5 Coder 7B</strong> — Melhor para 8GB VRAM, ~80% HumanEval</li>
+        </ol>
+      </div>
+
+      <!-- IDEs SUPORTADAS -->
+      <div class="plan-card" style="border-color: var(--gray-600);">
+        <h4 style="color: var(--gray-600); margin: 0 0 6px 0;">Ferramentas Compatíveis</h4>
+        <div style="font-size: 0.75rem;">
+          <p><span class="tag tag-yes">Sim</span> <strong>OpenCode</strong> — nativo via config.json</p>
+          <p><span class="tag tag-yes">Sim</span> <strong>Continue.dev</strong> — chat + autocomplete + embeddings</p>
+          <p><span class="tag tag-yes">Sim</span> <strong>Claude Code</strong> — via Ollama v0.14+ (Anthropic API)</p>
+          <p><span class="tag tag-yes">Sim</span> <strong>Aider</strong> — --model ollama/qwen2.5-coder:7b</p>
+          <p><span class="tag tag-yes">Sim</span> <strong>Cline</strong> — Provider Ollama nativo</p>
+          <p><span class="tag tag-no">Não</span> <strong>Cursor</strong> — sem suporte a modelos locais</p>
+          <p><span class="tag tag-no">Não</span> <strong>Windsurf</strong> — sandbox bloqueia localhost</p>
+        </div>
+      </div>
+
+      <!-- CUSTO -->
+      <div class="plan-card" style="border-color: var(--red);">
+        <h4 style="color: var(--red); margin: 0 0 6px 0;">Economia vs Cloud</h4>
+        <div style="font-size: 0.75rem;">
+          <p>Setup mínimo (12GB VRAM usado): <strong><span class="brl">R$ 3.000-5.000</span></strong> (1x)</p>
+          <p>Setup ótimo (24GB RTX 4090): <strong><span class="brl">R$ 10.000-15.000</span></strong> (1x)</p>
+          <p>Custo mensal operacional: <strong><span class="brl">~R$ 30</span></strong> (energia)</p>
+          <p>vs Claude API uso moderado: <strong><span class="brl">~R$ 500-1.000/mês</span></strong></p>
+          <p style="margin-top: 6px; font-weight: 700;">Payback: 3-12 meses (dependendo da GPU e uso)</p>
+        </div>
+      </div>
+
+      <!-- PRÓS/CONTRAS -->
+      <div class="plan-card" style="border-color: var(--black);">
+        <h4 style="color: var(--black); margin: 0 0 6px 0;">Prós & Contras</h4>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.75rem;">
+          <div>
+            <p style="font-weight: 700; color: var(--pro);">✓ Prós</p>
+            <ul style="padding-left: 14px; margin: 4px 0;">
+              <li>Custo zero pós-hardware</li>
+              <li>Privacidade total (offline)</li>
+              <li>Sem rate limits</li>
+              <li>300+ modelos disponíveis</li>
+              <li>API compatível OpenAI</li>
+              <li>172K+ stars, 52M downloads/mês</li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-weight: 700; color: var(--red);">✗ Contras</p>
+            <ul style="padding-left: 14px; margin: 4px 0;">
+              <li>Inferior a Claude/GPT top-tier</li>
+              <li>Requer GPU com VRAM</li>
+              <li>Cursor/Windsurf não suportam</li>
+              <li>Setup mais complexo</li>
+              <li>Contextos menores (~32-128K)</li>
+              <li>Modelos ocupam 5-42GB de disco</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>Stack Local Recomendada</h3>
+    <div class="card" style="background: var(--gray-100); border-color: var(--black);">
+      <p>A combinação mais poderosa para codificação local em 2026:</p>
+      <ol style="margin-top: 8px;">
+        <li><strong>Ollama</strong> — runtime de modelos (MIT, grátis)</li>
+        <li><strong>OpenCode</strong> — agente de codificação no terminal (MIT, grátis)</li>
+        <li><strong>Qwen 2.5 Coder 32B</strong> — modelo de código (Apache 2.0, grátis)</li>
+        <li><strong>Continue.dev</strong> — extensão VS Code (opcional, Apache 2.0, grátis)</li>
+      </ol>
+      <p style="margin-top: 10px;">Custo total: <strong><span class="brl">R$ 0</span>/mês</strong> (se já tem GPU) — <strong>economia de <span class="brl">R$ 6.000-30.000/ano</span></strong> vs assinaturas cloud.</p>
+      <p style="font-size: 0.75rem; color: var(--gray-500); margin-top: 6px;">Consulte o arquivo <strong>ollama_locais.txt</strong> para guia completo de instalação, configuração e modelos.</p>
+    </div>
+  </section>
+
+  <!-- 14. INSTALAÇÃO PASSO A PASSO -->
+  <section id="instalacao">
+    <h2 class="section-title">14. Instalação Passo a Passo</h2>
+
+    <p>Guia ilustrado para montar sua stack completa de codificação IA — do zero até o primeiro comando. Siga os passos na ordem. Cada etapa leva de 2 a 10 minutos.</p>
+
+    <div class="step-section">
+      <div class="step-grid">
+
+        <!-- PASSO 1 -->
+        <div class="step-card">
+          <div class="step-icon red"><i data-lucide="terminal" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 1 &mdash; 2 min</div>
+            <div class="step-title">Instalar o Ollama</div>
+            <div class="step-desc">
+              Ollama é o runtime que baixa e executa modelos de IA localmente. Escolha seu SO:
+            </div>
+            <div class="step-detail-grid">
+              <div class="step-detail-item"><i data-lucide="apple" style="width: 14px; height: 14px;"></i> macOS: <code>brew install ollama</code></div>
+              <div class="step-detail-item"><i data-lucide="linux" style="width: 14px; height: 14px;"></i> Linux: <code>curl -fsSL https://ollama.com/install.sh | sh</code></div>
+              <div class="step-detail-item"><i data-lucide="monitor" style="width: 14px; height: 14px;"></i> Windows: Baixar de <strong>ollama.com/download</strong></div>
+              <div class="step-detail-item"><i data-lucide="check-circle" style="width: 14px; height: 14px;"></i> Verificar: <code>ollama --version</code></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASSO 2 -->
+        <div class="step-card">
+          <div class="step-icon black"><i data-lucide="download" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 2 &mdash; 5-15 min</div>
+            <div class="step-title">Baixar o Modelo de Código</div>
+            <div class="step-desc">
+              Escolha um modelo para sua GPU. <strong>Qwen 2.5 Coder 7B</strong> é o melhor custo-benefício e roda em qualquer placa com 8GB+ VRAM.
+            </div>
+            <div class="step-code"><span class="cmt"># Recomendado para 8-12GB VRAM</span>
+ollama pull qwen2.5-coder:7b
+
+<span class="cmt"># Para 16-24GB VRAM (melhor qualidade)</span>
+ollama pull qwen2.5-coder:32b
+
+<span class="cmt"># Alternativa para raciocínio (20GB+ VRAM)</span>
+ollama pull deepseek-r1:32b</div>
+            <div class="step-detail-item"><i data-lucide="hard-drive" style="width: 14px; height: 14px;"></i> Modelo 7B ocupa ~5.5GB de disco. Modelo 32B ocupa ~22GB.</div>
+          </div>
+        </div>
+
+        <!-- PASSO 3 -->
+        <div class="step-card">
+          <div class="step-icon green"><i data-lucide="play" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 3 &mdash; 1 min</div>
+            <div class="step-title">Testar o Modelo</div>
+            <div class="step-desc">
+              Verifique se o modelo está funcionando com um comando simples:
+            </div>
+            <div class="step-code">ollama run qwen2.5-coder:7b
+<span class="cmt">>>> Escreva uma função Python que calcula o fatorial de um número</span></div>
+            <div class="step-detail-item"><i data-lucide="zap" style="width: 14px; height: 14px;"></i> A API local fica disponível em <code>http://localhost:11434</code></div>
+          </div>
+        </div>
+
+        <!-- PASSO 4 -->
+        <div class="step-card">
+          <div class="step-icon blue"><i data-lucide="code-2" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 4 &mdash; 3 min</div>
+            <div class="step-title">Instalar o OpenCode</div>
+            <div class="step-desc">
+              OpenCode é o agente de codificação IA no terminal. Conecta ao Ollama automaticamente.
+            </div>
+            <div class="step-code"><span class="cmt"># Via script de instalação (Windows, Mac, Linux)</span>
+curl -fsSL https://opencode.ai/install.sh | sh
+
+<span class="cmt"># Ou via Go</span>
+go install github.com/opencode-ai/opencode@latest
+
+<span class="cmt"># Verificar instalação</span>
+opencode --version</div>
+          </div>
+        </div>
+
+        <!-- PASSO 5 -->
+        <div class="step-card">
+          <div class="step-icon amber"><i data-lucide="settings" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 5 &mdash; 3 min</div>
+            <div class="step-title">Configurar OpenCode + Ollama</div>
+            <div class="step-desc">
+              Crie o arquivo de configuração para conectar o OpenCode ao Ollama:
+            </div>
+            <div class="step-code"><span class="cmt"># ~/.opencode/config.json</span>
+{
+  <span class="str">"providers"</span>: {
+    <span class="str">"ollama"</span>: {
+      <span class="str">"baseUrl"</span>: <span class="str">"http://localhost:11434"</span>,
+      <span class="str">"models"</span>: [<span class="str">"qwen2.5-coder:7b"</span>]
+    }
+  },
+  <span class="str">"defaultModel"</span>: <span class="str">"ollama/qwen2.5-coder:7b"</span>
+}</div>
+          </div>
+        </div>
+
+        <!-- PASSO 6 -->
+        <div class="step-card">
+          <div class="step-icon purple"><i data-lucide="sparkles" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 6 &mdash; 1 min</div>
+            <div class="step-title">Usar o OpenCode</div>
+            <div class="step-desc">
+              Navegue até seu projeto e inicie o agente de codificação:
+            </div>
+            <div class="step-code"><span class="cmt"># Entrar no diretório do projeto</span>
+cd ~/meu-projeto
+
+<span class="cmt"># Iniciar sessão de codificação</span>
+opencode
+
+<span class="cmt"># Exemplo de comando:</span>
+<span class="cmt">>>> Crie uma API REST com Express e TypeScript</span></div>
+            <div class="step-detail-grid">
+              <div class="step-detail-item"><i data-lucide="git-branch" style="width: 14px; height: 14px;"></i> OpenCode faz commits automáticos</div>
+              <div class="step-detail-item"><i data-lucide="file-text" style="width: 14px; height: 14px;"></i> Edita múltiplos arquivos</div>
+              <div class="step-detail-item"><i data-lucide="terminal" style="width: 14px; height: 14px;"></i> Executa comandos no terminal</div>
+              <div class="step-detail-item"><i data-lucide="search" style="width: 14px; height: 14px;"></i> Busca no codebase</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PASSO 7 -->
+        <div class="step-card">
+          <div class="step-icon green"><i data-lucide="puzzle" style="width: 22px; height: 22px;"></i></div>
+          <div class="step-body">
+            <div class="step-num">Passo 7 &mdash; 5 min (Opcional)</div>
+            <div class="step-title">Instalar Continue.dev no VS Code</div>
+            <div class="step-desc">
+              Para quem prefere uma interface gráfica no editor, instale a extensão <strong>Continue</strong> no VS Code. Configure o <code>~/.continue/config.json</code>:
+            </div>
+            <div class="step-code">{
+  <span class="str">"models"</span>: [{
+    <span class="str">"title"</span>: <span class="str">"Qwen Coder Local"</span>,
+    <span class="str">"provider"</span>: <span class="str">"ollama"</span>,
+    <span class="str">"model"</span>: <span class="str">"qwen2.5-coder:7b"</span>,
+    <span class="str">"apiBase"</span>: <span class="str">"http://localhost:11434"</span>
+  }],
+  <span class="str">"tabAutocompleteModel"</span>: {
+    <span class="str">"title"</span>: <span class="str">"Autocomplete"</span>,
+    <span class="str">"provider"</span>: <span class="str">"ollama"</span>,
+    <span class="str">"model"</span>: <span class="str">"qwen2.5-coder:1.5b-base"</span>,
+    <span class="str">"apiBase"</span>: <span class="str">"http://localhost:11434"</span>
+  }
+}</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <h3>Resumo da Stack</h3>
+    <div class="card" style="background: var(--gray-100); border-color: var(--black);">
+      <div class="step-detail-grid">
+        <div class="step-detail-item"><i data-lucide="check-circle" style="width: 16px; height: 16px; color: var(--pro);"></i> <strong>Ollama</strong> — Runtime de modelos (MIT, grátis)</div>
+        <div class="step-detail-item"><i data-lucide="check-circle" style="width: 16px; height: 16px; color: var(--pro);"></i> <strong>Qwen 2.5 Coder</strong> — Modelo de código (Apache 2.0)</div>
+        <div class="step-detail-item"><i data-lucide="check-circle" style="width: 16px; height: 16px; color: var(--pro);"></i> <strong>OpenCode</strong> — Agente de codificação (MIT, grátis)</div>
+        <div class="step-detail-item"><i data-lucide="check-circle" style="width: 16px; height: 16px; color: var(--pro);"></i> <strong>Continue.dev</strong> — Extensão VS Code (Apache 2.0, opcional)</div>
+      </div>
+      <p style="margin-top: 12px; font-size: 0.875rem; color: var(--text-secondary);">
+        Stack completa em ~20 minutos. Custo: <strong><span class="brl">R$ 0</span></strong> (se já possui GPU compatível).
+        Tudo open-source, sem assinatura, sem envio de dados para terceiros.
+      </p>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+  </section>
+
+  <!-- 15. FONTES -->
+  <section id="fontes">
+    <h2 class="section-title">15. Fontes da Pesquisa</h2>
+    <div class="card">
+      <h4>Sites Oficiais</h4>
+      <ul>
+        <li><a href="https://openai.com/chatgpt/pricing/">openai.com/chatgpt/pricing/</a></li>
+        <li><a href="https://openai.com/api/pricing/">openai.com/api/pricing/</a></li>
+        <li><a href="https://help.openai.com/">help.openai.com</a></li>
+        <li><a href="https://anthropic.com/pricing">anthropic.com/pricing</a></li>
+        <li><a href="https://platform.claude.com/docs/">platform.claude.com/docs/</a></li>
+        <li><a href="https://antigravity.google/">antigravity.google</a></li>
+        <li><a href="https://ai.google.dev/gemini-api/docs/pricing">ai.google.dev/gemini-api/docs/pricing</a></li>
+        <li><a href="https://one.google.com/about/google-ai-plans/">one.google.com/about/google-ai-plans/</a></li>
+      </ul>
+
+      <h4>Câmbio USD/BRL</h4>
+      <ul>
+        <li>Federal Reserve H.10 / FRED (DEXBZUS): 5,0585 BRL/USD em 29/05/2026</li>
+        <li>Macrotrends: 5,02 BRL/USD (média maio 2026)</li>
+        <li>Taxa utilizada nesta análise: <strong>1 USD = R$ 5,02</strong></li>
+      </ul>
+
+      <h4>Fóruns e Comunidade</h4>
+      <ul>
+        <li>Reddit: r/google_antigravity, r/ClaudeAI, r/OpenAI</li>
+        <li>Hacker News (discussões diversas)</li>
+        <li>The Register: "Users protest as Google Antigravity becomes paperweight"</li>
+        <li>JetBrains Developer Survey 2026 (84% devs usam IA)</li>
+      </ul>
+
+      <h4>Análises e Comparativos</h4>
+      <ul>
+        <li>LushBinary.com: "7 AI Coding Agents Compared" (Maio 2026)</li>
+        <li>Kommunicate.io: "Claude Code vs Codex vs Antigravity" (Maio 2026)</li>
+        <li>Codersera.com: "Claude Code vs OpenAI Codex" (Maio 2026)</li>
+        <li>MorphLLM.com: "Codex vs Claude Benchmarks" (Maio 2026)</li>
+        <li>TechCrunch: "Google launches Antigravity 2.0" (Maio 2026)</li>
+        <li>AIToolTier.com, AIWiki.ai, BD Tech Jobs</li>
+        <li>AimadeTools.com: "Antigravity 2.0 vs Claude Code vs Codex CLI"</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <div class="container">
+    <p style="font-weight: 700; font-size: 1rem;">Análise de Ferramentas IA para Programação — Junho 2026</p>
+    <p class="sub">Câmbio: <span class="brl">1 USD = R$ 5,02</span> (FRED/Federal Reserve, 29/05/2026)</p>
+    <p class="sub" style="margin-top: 8px;">Dados verificados nas fontes oficiais. Preços sujeitos a alteração.</p>
+    <p style="margin-top: 16px; font-size: 0.75rem; color: var(--gray-500);">OpenAI Codex · Claude Code (Anthropic) · Google Antigravity · OpenCode · Ollama · Continue.dev</p>
+  </div>
+</footer>
+
+</body>
+</html>
